@@ -66,7 +66,9 @@
       "reverify_failed": "Re-verify didn't match. Please try again.",
       "short_fail": "Short sounds didn't match your voice.",
       "manual": "Turned off."
-    }
+    },
+    "reverifyPassed": "Verified — welcome back.",
+    "reverifyFailed": "That didn't match. Tapping still works."
   },
   "goal": {
     "label": "Goal",
@@ -270,7 +272,8 @@
       "deleteFailed": "Could not delete right now. Please try again.",
       "deletePrefs": "Delete my learned preferences",
       "prefsDeleted": "Learned preferences deleted.",
-      "summary": "Conversations are not recorded or stored. What others say is sent to AI services through OpenRouter, using only providers that don't keep data. Your voiceprint is stored encrypted and is never sent to AI services."
+      "summary": "Conversations are not recorded or stored. What others say is sent to AI services through OpenRouter, using only providers that don't keep data. Your voiceprint is stored encrypted and is never sent to AI services.",
+      "setupVoice": "Set up or redo my voice"
     },
     "about": {
       "title": "About and help",
@@ -364,5 +367,46 @@
     "latency": "Latency (ms)",
     "step": "Step",
     "events": "Pipeline events"
+  },
+  "enroll": {
+    "title": "Set up your voice",
+    "consentTitle": "Your voiceprint",
+    "consentPoints": [
+      "SpeakMark will record about 28 short clips: the sounds A, K, M and U five times each, three short phrases and five words.",
+      "From them it makes a voiceprint and trigger-sound templates. These are biometric data. They are stored encrypted and used only to recognise you and keep your personal details private.",
+      "The recordings themselves are deleted as soon as the voiceprint is made. Nothing is sent to AI services.",
+      "Voice recognition is not a password. You can delete your voice data at any time in Settings."
+    ],
+    "consentAgree": "I agree to SpeakMark storing my voiceprint for this purpose",
+    "start": "Start recording",
+    "progress": "Clip {{n}} of {{total}}",
+    "sayLetter": "Say “{{letter}}”",
+    "sayWord": "Say “{{word}}”",
+    "letterSound": {
+      "A": "A (ay)",
+      "K": "K (kay)",
+      "M": "M (em)",
+      "U": "U (you)"
+    },
+    "phrases": ["Nice to meet you.", "I would like a cup of tea.", "Thank you very much."],
+    "words": {
+      "yes": "yes",
+      "no": "no",
+      "good": "good",
+      "help": "help",
+      "thanks": "thanks"
+    },
+    "repeat": "{{n}} of {{total}}",
+    "listening": "Listening — speak when you're ready. Take your time.",
+    "tooQuiet": "That was very quiet. Please try once more, a little closer.",
+    "tooShort": "That was very short. Please try once more.",
+    "tooLong": "That was long. Please say just the sound or word.",
+    "redo": "Redo last clip",
+    "saving": "Making your voiceprint…",
+    "doneTitle": "All done",
+    "doneBody": "SpeakMark knows your voice now. The pill at the top turns green when it hears you.",
+    "threshold": "Your match threshold: {{value}}",
+    "failed": "Something went wrong while saving. Nothing was kept.",
+    "tryAgain": "Try again"
   }
 }

@@ -1,7 +1,7 @@
 .PHONY: install dev dev-mock backend frontend test test-backend test-frontend e2e lint format types deploy
 
 install:
-	cd backend && uv sync
+	cd backend && uv sync --extra ml
 	cd frontend && pnpm install
 
 # Backend on :8000 and Vite on :5173 (proxying /api and /ws).

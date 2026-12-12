@@ -1517,3 +1517,28 @@ textarea {
 :root[data-motion="reduced"] .confetti {
   display: none;
 }
+
+/* ------------------------------------------------------------------ enrollment */
+.enroll-progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--g1);
+}
+.enroll-letter {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border-radius: 36px;
+  color: #fff;
+  font-size: 5rem;
+  font-weight: 700;
+  animation: pop 0.3s;
+}
+.enroll-prompt {
+  margin: 0;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+}

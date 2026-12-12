@@ -28,5 +28,13 @@
   },
   "goal": {
     "placeholder": "e.g. Report a lost card"
+  },
+  "enroll": {
+    "consentPoints": [
+      "SpeakMark will record about 28 short clips: the sounds A, K, M and U five times each, three short phrases and five words.",
+      "From them it makes a voiceprint and trigger-sound templates. These are biometric data. They are stored encrypted and used only to recognize you and keep your personal details private.",
+      "The recordings themselves are deleted as soon as the voiceprint is made. Nothing is sent to AI services.",
+      "Voice recognition is not a password. You can delete your voice data at any time in Settings."
+    ]
   }
 }

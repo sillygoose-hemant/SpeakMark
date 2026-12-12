@@ -14,6 +14,7 @@ import logging
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
+from typing import Any
 
 from app.content import default_starters, part_of_day, phrases
 from app.intros import template_intro
@@ -51,6 +52,8 @@ class Route:
     is_owner: bool
     score: float
     ms: float
+    embedding: Any = None
+    ignore: bool = False  # e.g. a re-verify sample
 
 
 @dataclass
@@ -149,6 +152,7 @@ class Conversation:
         self.on_owner_action: Callable[[str, dict], Awaitable[None]] | None = None
         self.usage_check: Callable[[], tuple[bool, float]] | None = None
         self.router: Callable[..., Awaitable[Route]] | None = None
+        self.voice_router: Any = None  # VoiceRouter, when voice ID is available
         self.owner_handler: Callable[..., Awaitable[None]] | None = None
         self._audio_queue: asyncio.Queue = asyncio.Queue(maxsize=8)
         self._audio_worker: asyncio.Task | None = None
@@ -203,7 +207,8 @@ class Conversation:
 
     def speaker(self, speaker_id: str) -> Speaker:
         if speaker_id not in self.speakers:
-            n = len([s for s in self.speakers.values() if not s.is_owner]) + 1
+            digits = speaker_id.lstrip("p")
+            n = int(digits) if digits.isdigit() else len(self.speakers)
             sp = Speaker(speaker_id, phrases(self.locale)["person"].format(n=n))
             self.speakers[speaker_id] = sp
         return self.speakers[speaker_id]
@@ -311,6 +316,11 @@ class Conversation:
                 await self.rename(msg.speaker_id, msg.name)
             case ws.EndConversation():
                 await self.end()
+            case ws.Reverify():
+                if self.voice_router is not None:
+                    await self.voice_router.start_reverify(self)
+                else:
+                    await self.send_status()
             case _:
                 log.debug("unhandled message %s", msg.type)  # type: ignore[attr-defined]
 
@@ -691,6 +701,8 @@ class Conversation:
             return
         route = await self.route(audio, duration)
         await self.pipeline("speaker", route.ms, detail=f"{route.speaker_id} {route.score:.2f}")
+        if route.ignore:
+            return
         if route.is_owner:
             await self.owner_utterance(audio, duration, route)
             return
@@ -788,6 +800,8 @@ class Conversation:
     # ------------------------------------------------------------ end
 
     async def end(self) -> None:
+        if self.voice_router is not None:
+            self.voice_router.reset()
         self.turns.clear()
         self.current = self.previous = None
         self.speakers = {"owner": Speaker("owner", self.owner_label, is_owner=True, named=True)}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DevPanel } from "./components/DevPanel";
 import { Confetti, GoalBar } from "./components/GoalBar";
+import { Enrollment } from "./components/Enrollment";
 import { GoalSheet } from "./components/GoalSheet";
 import { Header } from "./components/Header";
 import { IntroSheet } from "./components/IntroSheet";
@@ -151,7 +152,8 @@ function Conversation() {
 export default function App() {
   const settings = useSettings();
   const [me, setMe] = useState<Me | null>(null);
-  const [enrolling, setEnrolling] = useState(false);
+  const enrolling = useUi((s) => s.enrolling);
+  const setUi = useUi((s) => s.set);
 
   useEffect(() => {
     applyAppearance(settings);
@@ -172,7 +174,7 @@ export default function App() {
   if (me.auth_required && !me.signed_in) {
     return <SignIn onDone={() => api.get<Me>("/api/auth/me").then(setMe)} />;
   }
-  if (!settings.onboarded) return <Onboarding onEnroll={() => setEnrolling(true)} />;
-  void enrolling; // Phase 3: enrollment wizard
+  if (!settings.onboarded) return <Onboarding onEnroll={() => setUi({ enrolling: true })} />;
+  if (enrolling) return <Enrollment onDone={() => setUi({ enrolling: false })} />;
   return <Conversation />;
 }

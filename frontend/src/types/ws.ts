@@ -253,6 +253,12 @@ export interface SpeakerStatus {
   reason: string | null;
 }
 
+export interface ReverifyState {
+  type: "reverify_state";
+  active: boolean;
+  passed: boolean | null;
+}
+
 export interface Selection {
   type: "selection";
   set_id: string;
@@ -334,6 +340,7 @@ export type ServerMessage =
   | Options
   | HeardSimpleWords
   | SpeakerStatus
+  | ReverifyState
   | Selection
   | NeedConfirm
   | RenameSuggestion

@@ -32,6 +32,8 @@ class Capture {
   private paused = false;
   private resumeTimer: number | undefined;
   private n = 0;
+  /** When set (enrollment), utterances go here instead of the conversation. */
+  sink: ((audio: Float32Array) => void) | null = null;
 
   async start(): Promise<void> {
     if (this.vad) {
@@ -72,6 +74,10 @@ class Capture {
       onSpeechEnd: (audio: Float32Array) => {
         useSession.getState().patch({ hearing: false });
         if (this.paused) return;
+        if (this.sink) {
+          this.sink(audio);
+          return;
+        }
         client.sendUtterance(
           {
             id: `u${++this.n}`,

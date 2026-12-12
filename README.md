@@ -40,6 +40,10 @@ Open http://localhost:5173. The microphone needs HTTPS or `localhost`.
 
 Model slugs live only in `backend/config/models.yaml`. At startup (and every 6 h, or `POST /api/models/refresh`) the backend checks them against OpenRouter's model lists, logs any that are missing and falls back to the next one. Every request asks OpenRouter for providers that do not keep data (`provider.data_collection = "deny"`). Each call's model, latency and cost (never content) is stored per user.
 
+## Voice ID
+
+Speaker embeddings use ECAPA (`speechbrain/spkrec-ecapa-voxceleb`, CPU, ~16 ms per utterance), installed with the `ml` extra (`make install` does this; Linux uses CPU-only PyTorch wheels). The model downloads once into `backend/pretrained_models/`. Without the extra, a rough MFCC-statistics embedding is used — fine for UI work, not for real verification or clustering.
+
 ## Mock mode and the developer panel
 
 With no `OPENROUTER_API_KEY` (or `SPEAKMARK_MOCK=1`) the backend uses scripted providers: no audio or AI calls, a demo profile ("Maria"), and two scripted conversations. Open the developer panel with `?dev=1` or five taps on the logo, then:
@@ -55,5 +59,6 @@ A / K / M / U choose · Space = microphone · J = I want to say something · I =
 ## Status
 
 - [x] Phase 0 — scaffold, health endpoint, i18n with en-GB, en-US, en-IN, de-DE
+- [x] Phase 3 — owner voice: enrollment wizard (A/K/M/U × 5, 3 phrases, 5 words, explicit biometric consent), ECAPA voiceprint with per-owner threshold, green/grey state machine with server-side grey rules, re-verify, Person 1/2/3 clustering, rename suggestions, join-in
 - [x] Phase 2 — real audio (getUserMedia + Silero VAD AudioWorklet, 16 kHz PCM over the WebSocket) and OpenRouter (discovery, STT → one LLM call → options → streamed mp3 TTS, fallbacks and timeouts, `data_collection: deny`, latency and cost logging, device-voice fallback); tested with audio fixtures and a fake OpenRouter in Chromium
 - [x] Phase 1 — UI shell in mock mode: all screens, themes, text sizes, phone/tablet/desktop layouts, both scripted conversations (Playwright, 4 viewports × en-GB/de-DE × tap/keyboard)

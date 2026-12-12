@@ -66,7 +66,9 @@
       "reverify_failed": "Die Prüfung hat nicht gepasst. Bitte versuchen Sie es noch einmal.",
       "short_fail": "Kurze Laute passten nicht zu Ihrer Stimme.",
       "manual": "Ausgeschaltet."
-    }
+    },
+    "reverifyPassed": "Bestätigt – willkommen zurück.",
+    "reverifyFailed": "Das passte nicht. Tippen funktioniert weiterhin."
   },
   "goal": {
     "label": "Ziel",
@@ -270,7 +272,8 @@
       "deleteFailed": "Löschen ist gerade nicht möglich. Bitte versuchen Sie es erneut.",
       "deletePrefs": "Gelernte Vorlieben löschen",
       "prefsDeleted": "Gelernte Vorlieben gelöscht.",
-      "summary": "Gespräche werden weder aufgenommen noch gespeichert. Was andere sagen, wird über OpenRouter an KI-Dienste gesendet – nur an Anbieter, die keine Daten speichern. Ihr Stimmabdruck wird verschlüsselt gespeichert und nie an KI-Dienste gesendet."
+      "summary": "Gespräche werden weder aufgenommen noch gespeichert. Was andere sagen, wird über OpenRouter an KI-Dienste gesendet – nur an Anbieter, die keine Daten speichern. Ihr Stimmabdruck wird verschlüsselt gespeichert und nie an KI-Dienste gesendet.",
+      "setupVoice": "Stimme einrichten oder neu aufnehmen"
     },
     "about": {
       "title": "Über die App und Hilfe",
@@ -364,5 +367,46 @@
     "latency": "Latenz (ms)",
     "step": "Schritt",
     "events": "Pipeline-Ereignisse"
+  },
+  "enroll": {
+    "title": "Stimme einrichten",
+    "consentTitle": "Ihr Stimmabdruck",
+    "consentPoints": [
+      "SpeakMark nimmt etwa 28 kurze Clips auf: die Laute A, K, M und U je fünfmal, drei kurze Sätze und fünf Wörter.",
+      "Daraus entstehen ein Stimmabdruck und Vorlagen für die Auslöselaute. Das sind biometrische Daten. Sie werden verschlüsselt gespeichert und nur genutzt, um Sie zu erkennen und Ihre persönlichen Angaben zu schützen.",
+      "Die Aufnahmen selbst werden gelöscht, sobald der Stimmabdruck erstellt ist. Nichts wird an KI-Dienste gesendet.",
+      "Die Stimmerkennung ist kein Passwort. Sie können Ihre Stimmdaten jederzeit in den Einstellungen löschen."
+    ],
+    "consentAgree": "Ich bin einverstanden, dass SpeakMark meinen Stimmabdruck zu diesem Zweck speichert",
+    "start": "Aufnahme starten",
+    "progress": "Clip {{n}} von {{total}}",
+    "sayLetter": "Sagen Sie „{{letter}}“",
+    "sayWord": "Sagen Sie „{{word}}“",
+    "letterSound": {
+      "A": "A (ah)",
+      "K": "K (kah)",
+      "M": "M (em)",
+      "U": "U (uh)"
+    },
+    "phrases": ["Schön, Sie kennenzulernen.", "Ich hätte gern eine Tasse Tee.", "Vielen Dank."],
+    "words": {
+      "yes": "ja",
+      "no": "nein",
+      "good": "gut",
+      "help": "Hilfe",
+      "thanks": "danke"
+    },
+    "repeat": "{{n}} von {{total}}",
+    "listening": "Hört zu – sprechen Sie, wenn Sie bereit sind. Lassen Sie sich Zeit.",
+    "tooQuiet": "Das war sehr leise. Bitte noch einmal, etwas näher am Gerät.",
+    "tooShort": "Das war sehr kurz. Bitte noch einmal.",
+    "tooLong": "Das war lang. Bitte nur den Laut oder das Wort sagen.",
+    "redo": "Letzten Clip wiederholen",
+    "saving": "Ihr Stimmabdruck wird erstellt…",
+    "doneTitle": "Fertig",
+    "doneBody": "SpeakMark kennt jetzt Ihre Stimme. Die Anzeige oben wird grün, wenn die App Sie hört.",
+    "threshold": "Ihr Schwellenwert: {{value}}",
+    "failed": "Beim Speichern ist etwas schiefgelaufen. Es wurde nichts gespeichert.",
+    "tryAgain": "Noch einmal versuchen"
   }
 }

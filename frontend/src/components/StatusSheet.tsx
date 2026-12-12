@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { reverify } from "../lib/actions";
+import { reverify, toggleMic } from "../lib/actions";
 import { useSession } from "../store/session";
 import { useUi } from "../store/ui";
 import { Sheet } from "./Sheet";
@@ -10,6 +10,8 @@ export function StatusSheet() {
   const status = useSession((s) => s.status);
   const owner = useSession((s) => s.ownerLabel);
   const verified = status?.status === "verified";
+  const rv = useSession((s) => s.reverify);
+  const micOn = useSession((s) => s.micOn);
   const time = (sec: number | null | undefined) =>
     sec ? new Date(sec * 1000).toLocaleTimeString(i18n.language) : t("status.never");
   const fmt = (n: number | null | undefined) =>
@@ -45,11 +47,39 @@ export function StatusSheet() {
       </ul>
       {!verified && <p className="muted">{t("status.greyNote")}</p>}
       {status?.has_profile ? (
-        <button type="button" className="btn btn-primary" onClick={reverify} data-testid="reverify">
-          {t("status.reverify")}
-        </button>
+        <>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              if (!micOn) toggleMic(true);
+              reverify();
+            }}
+            disabled={rv?.active}
+            data-testid="reverify"
+          >
+            {rv?.active ? t("status.reverifyListening") : t("status.reverify")}
+          </button>
+          {rv && !rv.active && rv.passed !== null && (
+            <p role="status">
+              {rv.passed ? t("status.reverifyPassed") : t("status.reverifyFailed")}
+            </p>
+          )}
+        </>
       ) : (
-        <p className="muted">{t("status.notEnrolled")}</p>
+        <>
+          <p className="muted">{t("status.notEnrolled")}</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              close();
+              useUi.getState().set({ enrolling: true });
+            }}
+          >
+            {t("onboarding.voice.start")}
+          </button>
+        </>
       )}
     </Sheet>
   );

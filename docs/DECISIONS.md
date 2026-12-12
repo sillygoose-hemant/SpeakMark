@@ -39,3 +39,9 @@ Choices made while building, where the brief left room. Newest at the bottom.
 **D-018 — When the server can't speak.** If the daily cap is reached or every TTS model fails before any audio, `tts_done.local = true` tells the browser to use `speechSynthesis`, so the owner is never left silent.
 
 **D-019 — Usage limits.** RPM is an in-memory sliding window per user (fine for one backend process); the daily cap sums `UsageRecord.cost` for today (UTC). TTS cost is not returned by the speech endpoint, so it is logged as 0 and the cap is slightly optimistic.
+
+**D-020 — ECAPA measured on fixtures.** With synthetic voices, ECAPA same-speaker scores are 0.44–0.80 (mean 0.63) and different-speaker scores ≤ 0.32. At the brief's cluster threshold 0.6, 17/18 interleaved turns are clustered correctly (94%; the miss is a spurious new cluster), meeting the ≥ 90% target. The MFCC fallback cannot separate voices (different-speaker mean 0.91), so it is development-only and the clustering/verification tests require ECAPA (CI installs the `ml` extra). Real-voice numbers must be re-measured with pilot recordings.
+
+**D-021 — Status is sent before the transcript.** The router scores each utterance (and sends `speaker_status`) before STT, so the pill updates as soon as possible. Re-verify collects the next 4 utterances or 15 s, passes with ≥ 3 owner matches, and sends `reverify_state` before the new status.
+
+**D-022 — Enrollment audio stays in memory.** Clips live in an in-memory session (30-minute expiry) and are discarded at `finish` (success or failure). Only the voiceprint, threshold and trigger templates (MFCC sequences + per-letter mean embeddings) are stored, Fernet-encrypted.

@@ -9,6 +9,7 @@ interface UiState {
   partnerView: boolean;
   devOpen: boolean;
   confetti: number;
+  enrolling: boolean;
   open: (sheet: SheetName) => void;
   close: () => void;
   show: (text: string, spoken: boolean) => void;
@@ -22,6 +23,7 @@ export const useUi = create<UiState>()((set) => ({
   partnerView: false,
   devOpen: false,
   confetti: 0,
+  enrolling: false,
   open: (sheet) => set({ sheet }),
   close: () => set({ sheet: null }),
   show: (text, spoken) => set({ sheet: "show", showText: text, showSpoken: spoken }),

@@ -505,6 +505,16 @@ function Privacy() {
       />
       <button
         type="button"
+        className="btn btn-primary"
+        onClick={() => {
+          useUi.getState().close();
+          useUi.getState().set({ enrolling: true });
+        }}
+      >
+        {t("settings.privacy.setupVoice")}
+      </button>
+      <button
+        type="button"
         className="btn btn-danger"
         onClick={async () => {
           if (!window.confirm(t("settings.privacy.deleteConfirm"))) return;

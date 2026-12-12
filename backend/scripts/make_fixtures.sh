@@ -14,14 +14,14 @@ mk() { # name voice rate text
 
 # Phase 2: an IVR prompt and a person asking "How are you?"
 mk ivr_en Daniel 185 "Welcome to Northbank. For balances, press 1. For cards, press 3. To report fraud, press 7."
-mk how_are_you_en "Flo (English (UK))" 175 "How are you?"
+mk how_are_you_en Samantha 175 "How are you?"
 mk ivr_de Anna 180 "Willkommen bei der Northbank. Für den Kontostand drücken Sie die 1. Für Karten die 3."
-mk wie_geht_de "Flo (German (Germany))" 170 "Wie geht es Ihnen?"
+mk wie_geht_de Anna 150 "Wie geht es Ihnen?"
 
 # Phase 3: three speakers, six turns each, for clustering
 lines=("Good morning, thanks for coming in." "Can you tell me more about that?" "Let me check the computer." "That sounds fine to me." "Shall we book another visit?" "I will write that down now.")
 i=0
-for v in Daniel "Flo (English (UK))" Fred; do
+for v in Daniel Samantha Moira; do
   i=$((i + 1)); n=0
   for l in "${lines[@]}"; do
     n=$((n + 1)); mk "spk${i}_${n}" "$v" $((160 + n * 8)) "$l"

@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 from app.config import get_settings
 from app.providers import hub
 from app.session.audio import decode, resample
+from app.speaker.embed import get_embedder
 
 FIX = Path(__file__).parent / "fixtures"
 BASE = "https://openrouter.ai/api/v1"
@@ -54,6 +55,7 @@ def live(monkeypatch):
     monkeypatch.setenv("SPEAKMARK_REQUIRE_AUTH", "0")
     get_settings.cache_clear()
     hub.shared_openrouter.cache_clear()
+    get_embedder()  # warm (the app preloads it at startup)
     with respx.mock(assert_all_called=False) as mock:
         mock.get(f"{BASE}/models").mock(return_value=httpx.Response(200, json={"data": []}))
         mock.get(f"{BASE}/audio/speech/models").mock(

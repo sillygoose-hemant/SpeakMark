@@ -284,6 +284,12 @@ class SpeakerStatus(Msg):
     reason: str | None = None  # ext: why it is grey (no_profile, timeout, reverify_failed, ...)
 
 
+class ReverifyState(Msg):  # ext: re-verify listening window
+    type: Literal["reverify_state"] = "reverify_state"
+    active: bool
+    passed: bool | None = None
+
+
 class Selection(Msg):
     type: Literal["selection"] = "selection"
     set_id: str
@@ -365,6 +371,7 @@ SERVER_MESSAGES: tuple[type[Msg], ...] = (
     Options,
     HeardSimpleWords,
     SpeakerStatus,
+    ReverifyState,
     Selection,
     NeedConfirm,
     RenameSuggestion,

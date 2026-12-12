@@ -18,6 +18,9 @@ from app.providers import hub
 from app.providers.mock import MockProviders
 from app.schemas import ws
 from app.session.conversation import Conversation, UserContext
+from app.speaker import store as voice_store
+from app.speaker.embed import get_embedder
+from app.speaker.router import VoiceRouter
 from app.speaker.status import SpeakerStatusMachine, StatusConfig
 
 log = logging.getLogger("speakmark.ws")
@@ -26,6 +29,21 @@ log = logging.getLogger("speakmark.ws")
 def status_config() -> StatusConfig:
     s = get_settings()
     return StatusConfig(required_streak=s.speaker_required_streak, timeout_s=s.speaker_timeout_s)
+
+
+def load_voice(user_id: str, mock: bool) -> VoiceRouter | None:
+    """Voice ID needs a voiceprint; in mock mode it stays off (the dev panel simulates it)."""
+    if mock:
+        return None
+    s = get_settings()
+    with Session(engine()) as db:
+        model = voice_store.load(db, user_id)
+    return VoiceRouter(
+        model,
+        get_embedder(),
+        cluster_sim=s.speaker_cluster_sim,
+        max_clusters=s.speaker_max_clusters,
+    )
 
 
 def load_user(user_id: str, locale: str, mock: bool) -> UserContext:
@@ -86,6 +104,10 @@ async def session(websocket: WebSocket) -> None:
         dev=dev,
         locale=hello.locale,
     )
+    router = await asyncio.to_thread(load_voice, account.id, mock)
+    if router is not None:
+        conv.router = router
+        conv.voice_router = router
     if settings.require_auth:
         conv.usage_check = lambda: usage.check(account.id)
     driver = (

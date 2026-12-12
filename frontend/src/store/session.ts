@@ -55,6 +55,7 @@ export interface SessionState {
   pipeline: (Pipeline & { at: number })[];
   error: { code: string; message: string; at: number } | null;
   usageRemaining: number | null;
+  reverify: { active: boolean; passed: boolean | null } | null;
   apply: (msg: ServerMessage) => void;
   patch: (p: Partial<SessionState>) => void;
   addLocalTurn: (text: string) => void;
@@ -90,6 +91,7 @@ export const useSession = create<SessionState>()((set, get) => ({
   pipeline: [],
   error: null,
   usageRemaining: null,
+  reverify: null,
 
   patch: (p) => set(p),
 
@@ -199,6 +201,9 @@ export const useSession = create<SessionState>()((set, get) => ({
         break;
       case "pipeline":
         set((s) => ({ pipeline: [...s.pipeline, { ...msg, at: Date.now() }].slice(-300) }));
+        break;
+      case "reverify_state":
+        set({ reverify: { active: msg.active, passed: msg.passed } });
         break;
       case "usage_limit":
         set({ usageRemaining: msg.remaining });
