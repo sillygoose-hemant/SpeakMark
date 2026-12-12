@@ -154,6 +154,7 @@ class Conversation:
         self.router: Callable[..., Awaitable[Route]] | None = None
         self.voice_router: Any = None  # VoiceRouter, when voice ID is available
         self.owner_handler: Callable[..., Awaitable[None]] | None = None
+        self.on_selected: Callable[..., None] | None = None
         self._audio_queue: asyncio.Queue = asyncio.Queue(maxsize=8)
         self._audio_worker: asyncio.Task | None = None
         self.ended = False
@@ -564,7 +565,9 @@ class Conversation:
 
     # -------------------------------------------------------- owner speaking
 
-    async def select(self, set_id: str, key: OptionKey, via: str = "tap") -> None:
+    async def select(
+        self, set_id: str, key: OptionKey, via: str = "tap", confidence: float = 1.0
+    ) -> None:
         s = self.current
         if s is None or s.set_id != set_id:
             await self.send(
@@ -589,7 +592,9 @@ class Conversation:
         self.touch()
         s.chosen = key
         self.previous = None
-        await self.send(ws.Selection(set_id=set_id, key=key, via=via))  # type: ignore[arg-type]
+        await self.send(ws.Selection(set_id=set_id, key=key, via=via, confidence=confidence))  # type: ignore[arg-type]
+        if self.on_selected is not None:
+            self.on_selected(self, set_id, key, via)
         if self.user.record_choice and self.status.verified and self.settings.learn_preferences:
             self.user.record_choice(s.intent or s.kind, opt.text)
         self.advance_goal(opt.text, s.intent, owner=True)
@@ -650,6 +655,10 @@ class Conversation:
             except ProviderError as e:
                 local = first is None
                 await self.send(ws.Error(code=e.code, message=str(e), retryable=e.retryable))
+            except Exception:
+                log.exception("tts failed")
+                local = first is None
+                await self.send(ws.Error(code="tts_failed", message="tts failed", retryable=True))
             finally:
                 self.speaking = False
                 self._speaking_until = self.clock() + LISTEN_RESUME_S

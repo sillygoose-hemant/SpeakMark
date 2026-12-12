@@ -124,7 +124,8 @@
     "confirm": "Did you mean {{key}}? Tap it to confirm.",
     "empty": "Options appear here when someone talks to you.",
     "heard": "I heard:",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "heardNothing": "I didn't catch that."
   },
   "toolbar": {
     "label": "Conversation tools",

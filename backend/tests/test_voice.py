@@ -23,6 +23,7 @@ FIX = Path(__file__).parent / "fixtures"
 HAS_ECAPA = importlib.util.find_spec("speechbrain") is not None
 needs_ecapa = pytest.mark.skipif(not HAS_ECAPA, reason="ECAPA (ml extra) not installed")
 RATES = (140, 160, 180, 200, 220)
+STT_TEXT = {"text": "Can you tell me more?"}  # what the mocked STT hears; tests may change it
 
 
 def load(name: str) -> np.ndarray:
@@ -107,7 +108,7 @@ def live(monkeypatch):
             return_value=httpx.Response(200, json={"data": []})
         )
         mock.post(f"{base}/audio/transcriptions").mock(
-            return_value=httpx.Response(200, json={"text": "Can you tell me more?"})
+            side_effect=lambda _req: httpx.Response(200, json={"text": STT_TEXT["text"]})
         )
         result = {
             "kind": "reply", "utterance_type": "question", "addressed_to_owner": "yes",
@@ -124,6 +125,7 @@ def live(monkeypatch):
                 200, json={"choices": [{"message": {"content": json.dumps(result)}}]}
             )
         )
+        mock.post(f"{base}/audio/speech").mock(return_value=httpx.Response(200, content=b"ID3"))
         yield TestClient(__import__("app.main", fromlist=["create_app"]).create_app())
     hub.shared_openrouter.cache_clear()
 

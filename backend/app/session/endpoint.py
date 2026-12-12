@@ -22,6 +22,8 @@ from app.speaker import store as voice_store
 from app.speaker.embed import get_embedder
 from app.speaker.router import VoiceRouter
 from app.speaker.status import SpeakerStatusMachine, StatusConfig
+from app.triggers.matcher import LetterMatcher
+from app.triggers.routing import OwnerVoice
 
 log = logging.getLogger("speakmark.ws")
 
@@ -31,19 +33,29 @@ def status_config() -> StatusConfig:
     return StatusConfig(required_streak=s.speaker_required_streak, timeout_s=s.speaker_timeout_s)
 
 
-def load_voice(user_id: str, mock: bool) -> VoiceRouter | None:
+def load_voice(user_id: str, mock: bool) -> tuple[VoiceRouter, OwnerVoice] | None:
     """Voice ID needs a voiceprint; in mock mode it stays off (the dev panel simulates it)."""
     if mock:
         return None
     s = get_settings()
     with Session(engine()) as db:
         model = voice_store.load(db, user_id)
-    return VoiceRouter(
+    router = VoiceRouter(
         model,
         get_embedder(),
         cluster_sim=s.speaker_cluster_sim,
         max_clusters=s.speaker_max_clusters,
     )
+    matcher = LetterMatcher(model.templates, model.letter_embs) if model else None
+
+    def persist() -> None:
+        if model is None or matcher is None:
+            return
+        model.templates = matcher.templates
+        with Session(engine()) as db:
+            voice_store.save_templates(db, user_id, model)
+
+    return router, OwnerVoice(matcher, persist)
 
 
 def load_user(user_id: str, locale: str, mock: bool) -> UserContext:
@@ -104,10 +116,12 @@ async def session(websocket: WebSocket) -> None:
         dev=dev,
         locale=hello.locale,
     )
-    router = await asyncio.to_thread(load_voice, account.id, mock)
-    if router is not None:
+    voice = await asyncio.to_thread(load_voice, account.id, mock)
+    if voice is not None:
+        router, owner_voice = voice
         conv.router = router
         conv.voice_router = router
+        owner_voice.install(conv)
     if settings.require_auth:
         conv.usage_check = lambda: usage.check(account.id)
     driver = (

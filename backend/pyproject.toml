@@ -25,6 +25,7 @@ ml = ["speechbrain>=1.0", "torch>=2.4", "torchaudio>=2.4"]
 dev = [
   "pytest>=8.3",
   "pytest-asyncio>=0.24",
+  "pytest-timeout>=2.4.0",
   "respx>=0.21",
   "ruff>=0.8",
 ]
@@ -54,3 +55,4 @@ asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["."]
 asyncio_default_fixture_loop_scope = "function"
+timeout = 120

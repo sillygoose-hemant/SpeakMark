@@ -85,7 +85,13 @@ export function HeardBar() {
   return (
     <div className="heard" role="status">
       <span>
-        {t("options.heard")} <em>{heard.text}</em>
+        {heard.text ? (
+          <>
+            {t("options.heard")} <em>{heard.text}</em>
+          </>
+        ) : (
+          t("options.heardNothing")
+        )}
       </span>
       <button type="button" className="chip" onClick={() => patch({ heard: null })}>
         {t("options.tryAgain")}

@@ -1,0 +1,31 @@
+# Erweiterungs-Fälle (Brief §20 Phase 4). `asked`: was die andere Person gerade gesagt hat.
+- {asked: "Wie geht es Ihnen?", words: "ich gut", meaning: "mir geht es gut"}
+- {asked: "Möchten Sie einen Tee?", words: "ja milch", meaning: "ja, Tee mit Milch"}
+- {asked: "Wo tut es weh?", words: "schmerz knie", meaning: "mein Knie tut weh"}
+- {asked: null, words: "toilette bitte", meaning: "ich muss auf die Toilette"}
+- {asked: "Was darf ich Ihnen bringen?", words: "kaffee schwarz", meaning: "einen schwarzen Kaffee"}
+- {asked: "Haben Sie gut geschlafen?", words: "nein schlecht", meaning: "nein, ich habe schlecht geschlafen"}
+- {asked: null, words: "brauche hilfe", meaning: "ich brauche Hilfe"}
+- {asked: "Wann passt es Ihnen?", words: "dienstag morgen", meaning: "Dienstagmorgen"}
+- {asked: null, words: "kalt fenster zu", meaning: "mir ist kalt, bitte das Fenster schließen"}
+- {asked: "Wie war das Wochenende?", words: "gut familie besuch", meaning: "gut, meine Familie war zu Besuch"}
+- {asked: "Möchten Sie bestellen?", words: "schnitzel pommes", meaning: "Schnitzel mit Pommes"}
+- {asked: "Wie kann ich helfen?", words: "karte verloren", meaning: "ich habe meine Karte verloren"}
+- {asked: null, words: "müde ausruhen", meaning: "ich bin müde und möchte mich ausruhen"}
+- {asked: "Wirkt das Medikament?", words: "bisschen besser", meaning: "ein bisschen besser"}
+- {asked: "Wie heißen Sie?", words: "maria", meaning: "ich heiße Maria"}
+- {asked: null, words: "danke schwester", meaning: "Dank an die Pflegekraft"}
+- {asked: "Wollen Sie rausgehen?", words: "später vielleicht", meaning: "vielleicht später"}
+- {asked: "Auf welchen Bus warten Sie?", words: "nummer zwölf", meaning: "die Nummer 12"}
+- {asked: null, words: "handy laden", meaning: "ich muss mein Handy laden"}
+- {asked: "Haben Sie Allergien?", words: "penicillin", meaning: "ich bin allergisch gegen Penicillin"}
+- {asked: "Wie viele Fahrkarten?", words: "zwei erwachsene", meaning: "zwei Erwachsene"}
+- {asked: null, words: "wasser bitte", meaning: "ich hätte gern Wasser"}
+- {asked: "Haben Sie Ihre Tabletten genommen?", words: "ja morgens", meaning: "ja, heute Morgen"}
+- {asked: "Was möchten Sie sehen?", words: "nachrichten", meaning: "die Nachrichten"}
+- {asked: null, words: "entschuldigung spät", meaning: "Entschuldigung, dass ich spät bin"}
+- {asked: "Brauchen Sie eine Tüte?", words: "nein danke", meaning: "nein, danke"}
+- {asked: "Soll ich jemanden anrufen?", words: "tochter", meaning: "meine Tochter anrufen"}
+- {asked: null, words: "kopf weh", meaning: "ich habe Kopfschmerzen"}
+- {asked: "Bar oder Karte?", words: "karte", meaning: "mit Karte"}
+- {asked: "Wie war die Physiotherapie?", words: "schwer aber gut", meaning: "anstrengend, aber gut"}

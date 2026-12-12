@@ -45,3 +45,11 @@ Choices made while building, where the brief left room. Newest at the bottom.
 **D-021 — Status is sent before the transcript.** The router scores each utterance (and sends `speaker_status`) before STT, so the pill updates as soon as possible. Re-verify collects the next 4 utterances or 15 s, passes with ≥ 3 owner matches, and sends `reverify_state` before the new status.
 
 **D-022 — Enrollment audio stays in memory.** Clips live in an in-memory session (30-minute expiry) and are discarded at `finish` (success or failure). Only the voiceprint, threshold and trigger templates (MFCC sequences + per-letter mean embeddings) are stored, Fernet-encrypted.
+
+**D-023 — Trigger matcher baseline (synthetic).** On the synthetic owner (macOS "Aman" voice, 5 templates per letter at different speaking rates, held-out clip at another rate): DTW distance to the right letter 2.2–4.2 vs 5.5–6.6 to the others; embedding similarity 0.77–0.86 vs ≤ 0.62. A fifth "not a letter" class (distance 4.8, similarity 0.6) rejects the words yes/no/good/help/thanks. With temperatures DTW 0.5 / embedding 0.12, all 4 held-out letters are selected and all 5 words rejected; `eval_letters.py` leave-one-out on 24 clips ≥ 90%. **The real accuracy target is set after pilot recordings** (docs/EVALUATION.md).
+
+**D-024 — Unsure letters.** §9.2 says "otherwise treat as simple words" and §11 says "otherwise need_confirm". Both apply: a trigger-length utterance whose best letter is plausible (confidence ≥ 0.45) gets `need_confirm`; anything less confident goes to simple words. Only a tap that confirms the highlighted guess adds a template, and only with the "improve trigger sounds" setting on.
+
+**D-025 — Option-set kind is enforced by event.** join_in → contribution, expand → expansion, starters → starter, whatever the model returns, so headers and behaviour stay right.
+
+**D-026 — Expansion check needs a key.** `scripts/eval_expansion.py` runs 30 cases × 4 locales (en cases for en-GB/en-US/en-IN) and grades with the `escalate` model. It was not run during the build (no key); the grading logic is unit-tested offline. Set `SPEAKMARK_LIVE_EVAL=1` to run it under pytest.

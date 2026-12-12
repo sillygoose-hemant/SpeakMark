@@ -111,6 +111,9 @@ def validate(result: TurnResult) -> None:
 def postprocess(result: TurnResult, ctx: TurnContext) -> TurnResult:
     """Repairs and defence in depth, applied after `validate` passed."""
     r = result.model_copy(deep=True)
+    forced = {"join_in": "contribution", "expand": "expansion", "starters": "starter"}
+    if ctx.event in forced and r.options:
+        r.kind = forced[ctx.event]  # type: ignore[assignment]
     if ctx.event == "other_turn" and r.addressed_to_owner == "no":
         r.kind = "none"
         r.options = []

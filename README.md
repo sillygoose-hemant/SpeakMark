@@ -59,6 +59,7 @@ A / K / M / U choose · Space = microphone · J = I want to say something · I =
 ## Status
 
 - [x] Phase 0 — scaffold, health endpoint, i18n with en-GB, en-US, en-IN, de-DE
+- [x] Phase 4 — trigger sounds (MFCC + DTW + embedding matcher with a reject class, confirm flow, adaptive templates with consent), trigger-vs-words routing, simple-words expansion from speech or the Expand button, "I heard: …" + Try again; `scripts/eval_letters.py` and `scripts/eval_expansion.py` (see docs/EVALUATION.md)
 - [x] Phase 3 — owner voice: enrollment wizard (A/K/M/U × 5, 3 phrases, 5 words, explicit biometric consent), ECAPA voiceprint with per-owner threshold, green/grey state machine with server-side grey rules, re-verify, Person 1/2/3 clustering, rename suggestions, join-in
 - [x] Phase 2 — real audio (getUserMedia + Silero VAD AudioWorklet, 16 kHz PCM over the WebSocket) and OpenRouter (discovery, STT → one LLM call → options → streamed mp3 TTS, fallbacks and timeouts, `data_collection: deny`, latency and cost logging, device-voice fallback); tested with audio fixtures and a fake OpenRouter in Chromium
 - [x] Phase 1 — UI shell in mock mode: all screens, themes, text sizes, phone/tablet/desktop layouts, both scripted conversations (Playwright, 4 viewports × en-GB/de-DE × tap/keyboard)

@@ -1,0 +1,32 @@
+# Simple-words expansion cases (brief §20 Phase 4). `asked` is what the other person said
+# just before (null = the owner starts). `meaning` is what all 4 sentences must keep.
+- {asked: "How are you?", words: "me good", meaning: "I am well"}
+- {asked: "Would you like some tea?", words: "yes milk", meaning: "yes, tea with milk"}
+- {asked: "Where does it hurt?", words: "pain knee", meaning: "my knee hurts"}
+- {asked: null, words: "toilet please", meaning: "I need the toilet"}
+- {asked: "What can I get you?", words: "coffee black", meaning: "a black coffee"}
+- {asked: "Did you sleep well?", words: "no bad night", meaning: "no, I slept badly"}
+- {asked: null, words: "need help", meaning: "I need help"}
+- {asked: "When suits you?", words: "tuesday morning", meaning: "Tuesday morning"}
+- {asked: null, words: "cold window close", meaning: "I am cold, please close the window"}
+- {asked: "How was the weekend?", words: "good family visit", meaning: "good, my family visited"}
+- {asked: "Are you ready to order?", words: "fish chips", meaning: "fish and chips"}
+- {asked: "Can I help you?", words: "lost card", meaning: "I have lost my card"}
+- {asked: null, words: "tired rest", meaning: "I am tired and want to rest"}
+- {asked: "Is the medicine working?", words: "little better", meaning: "a little better"}
+- {asked: "What's your name?", words: "maria", meaning: "my name is Maria"}
+- {asked: null, words: "thank you nurse", meaning: "thanks to the nurse"}
+- {asked: "Do you want to go outside?", words: "later maybe", meaning: "maybe later"}
+- {asked: "Which bus are you waiting for?", words: "number twelve", meaning: "the number 12"}
+- {asked: null, words: "phone charge", meaning: "I need to charge my phone"}
+- {asked: "Any allergies?", words: "penicillin", meaning: "I am allergic to penicillin"}
+- {asked: "How many tickets?", words: "two adults", meaning: "two adult tickets"}
+- {asked: null, words: "water please", meaning: "I would like some water"}
+- {asked: "Did you take your tablets?", words: "yes morning", meaning: "yes, this morning"}
+- {asked: "What would you like to watch?", words: "news", meaning: "the news"}
+- {asked: null, words: "sorry late", meaning: "sorry I am late"}
+- {asked: "Do you need a bag?", words: "no thanks", meaning: "no, thank you"}
+- {asked: "Shall I call someone?", words: "daughter", meaning: "call my daughter"}
+- {asked: null, words: "head hurts", meaning: "I have a headache"}
+- {asked: "Cash or card?", words: "card", meaning: "card"}
+- {asked: "How was physio?", words: "hard but good", meaning: "it was hard but good"}

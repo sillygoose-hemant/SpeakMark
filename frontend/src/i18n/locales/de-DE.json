@@ -124,7 +124,8 @@
     "confirm": "Meinten Sie {{key}}? Zum Bestätigen antippen.",
     "empty": "Hier erscheinen Vorschläge, wenn jemand mit Ihnen spricht.",
     "heard": "Verstanden:",
-    "tryAgain": "Noch einmal"
+    "tryAgain": "Noch einmal",
+    "heardNothing": "Das habe ich nicht verstanden."
   },
   "toolbar": {
     "label": "Gesprächswerkzeuge",
