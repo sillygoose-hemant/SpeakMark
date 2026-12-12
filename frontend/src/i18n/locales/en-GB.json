@@ -1,1 +1,367 @@
-{ "app": { "name": "SpeakMark", "tagline": "Choose what to say. SpeakMark says it for you." } }
+{
+  "app": {
+    "name": "SpeakMark",
+    "tagline": "Choose what to say. SpeakMark says it for you.",
+    "demo": "Demo"
+  },
+  "common": {
+    "close": "Close",
+    "continue": "Continue",
+    "skip": "Skip for now",
+    "save": "Save",
+    "saved": "Saved",
+    "add": "Add",
+    "remove": "Remove",
+    "loading": "Loading…",
+    "back": "Back",
+    "cancel": "Cancel",
+    "done": "Done"
+  },
+  "locales": {
+    "en-GB": "English (UK)",
+    "en-US": "English (US)",
+    "en-IN": "English (India)",
+    "de-DE": "Deutsch (Deutschland)"
+  },
+  "header": {
+    "settings": "Settings",
+    "modeLabel": "Conversation mode",
+    "mode": {
+      "people": "People",
+      "automated_system": "Automated"
+    }
+  },
+  "pill": {
+    "verified": "{{name}} ✓",
+    "unknown": "Unknown",
+    "you": "You",
+    "aria": "Voice status: {{status}}. Open details."
+  },
+  "status": {
+    "title": "Voice status",
+    "verified": "Verified as {{name}}",
+    "unknown": "Voice not verified",
+    "lastScore": "Last match score",
+    "threshold": "Your threshold",
+    "lastVerified": "Last verified",
+    "streak": "Matches in a row",
+    "never": "Not yet",
+    "enabledTitle": "While verified",
+    "enabled": {
+      "voiceSelect": "Choose by saying A, K, M or U",
+      "listenMe": "Simple words from your voice",
+      "personal": "Personal details in replies",
+      "preferences": "Your preferred phrasings",
+      "voice": "Your chosen voice"
+    },
+    "on": "on",
+    "off": "off",
+    "greyNote": "Tapping always works. Personal details stay hidden until your voice is verified.",
+    "reverify": "Re-verify: say A, K, M, U",
+    "reverifyListening": "Say A, K, M, U now…",
+    "notEnrolled": "Set up your voice in Settings to use voice features.",
+    "reason": {
+      "no_profile": "No voice profile yet.",
+      "timeout": "Your voice hasn't been heard for a while.",
+      "reverify_failed": "Re-verify didn't match. Please try again.",
+      "short_fail": "Short sounds didn't match your voice.",
+      "manual": "Turned off."
+    }
+  },
+  "goal": {
+    "label": "Goal",
+    "add": "Add a goal or topic (optional)",
+    "title": "Goal or topic",
+    "inputLabel": "What do you want to do?",
+    "placeholder": "e.g. Report a lost card",
+    "set": "Set goal",
+    "clear": "Clear goal",
+    "saved": "Saved goals",
+    "progress": "{{done}} of {{total}} steps done",
+    "stepDone": "done",
+    "stepTodo": "to do",
+    "complete": "Goal complete!"
+  },
+  "transcript": {
+    "label": "Conversation",
+    "empty": "The conversation will appear here. Turn on listening, or pick a starter below.",
+    "tag": {
+      "question": "Question",
+      "statement": "Statement",
+      "prompt": "Prompt",
+      "menu": "Menu prompt"
+    },
+    "addressedToYou": "To you",
+    "shownOnly": "Shown only",
+    "showToPerson": "Show to person",
+    "renameLabel": "Name suggestion",
+    "rename": "Call {{label}} “{{name}}”?",
+    "renameYes": "Yes, rename",
+    "renameNo": "Not now",
+    "thinking": "Thinking…"
+  },
+  "options": {
+    "label": "Things to say",
+    "title": {
+      "starter": "Start a conversation",
+      "reply": "Reply",
+      "replyTo": "Reply to {{name}}",
+      "contribution": "Say something",
+      "expansion": "From ‘{{text}}’",
+      "menu": "Menu choices",
+      "menuPage": "Menu choices {{start}}–{{end}} of {{total}}"
+    },
+    "aria": "{{key}}: {{text}}",
+    "previous": "Previous options",
+    "refresh": "New starters",
+    "moreChoices": "More choices",
+    "noReply": "No reply needed",
+    "piiHidden": "Personal detail hidden until voice is verified",
+    "showOnly": "Show only",
+    "showOnlyAria": "Show “{{text}}” without speaking",
+    "confirm": "Did you mean {{key}}? Tap it to confirm.",
+    "empty": "Options appear here when someone talks to you.",
+    "heard": "I heard:",
+    "tryAgain": "Try again"
+  },
+  "toolbar": {
+    "label": "Conversation tools",
+    "introduce": "Introduce me",
+    "chooseIntro": "Choose introduction",
+    "joinIn": "I want to say something",
+    "listenOthers": "Listen to others",
+    "listenMe": "Listen to me",
+    "listenMeGrey": "Paused until your voice is verified",
+    "partnerView": "Partner view",
+    "end": "End conversation",
+    "endConfirm": "End this conversation? Nothing will be kept."
+  },
+  "phrases": {
+    "label": "Quick phrases",
+    "defaults": [
+      "Please repeat that",
+      "Please speak more slowly",
+      "Give me a moment",
+      "One at a time, please",
+      "Please talk to me, not the phone"
+    ],
+    "automated": "Can I speak to a person?"
+  },
+  "textbox": {
+    "label": "Type words to speak or expand",
+    "placeholder": "Type a few words…",
+    "speak": "Speak",
+    "expand": "Expand"
+  },
+  "mic": {
+    "turnOn": "Start listening",
+    "turnOff": "Stop listening",
+    "stop": "Stop speaking",
+    "state": {
+      "off": "Listening is off",
+      "listening": "Listening",
+      "hearing": "Hearing…",
+      "thinking": "Thinking…",
+      "choosing": "Choose what to say",
+      "speaking": "Speaking…"
+    },
+    "denied": "Microphone blocked. Allow it in your browser settings, or tap replies instead."
+  },
+  "intro": {
+    "title": "Introduce me",
+    "version": {
+      "short": "Short",
+      "standard": "Standard",
+      "first_meeting": "First meeting"
+    },
+    "speak": "Speak this",
+    "makeDefault": "Use as default",
+    "isDefault": "Default",
+    "editHint": "Edit your introductions in Settings."
+  },
+  "show": {
+    "title": "Show to person",
+    "turn": "Turn round",
+    "notSpoken": "Shown only — not spoken"
+  },
+  "partner": {
+    "label": "Text for the other person",
+    "waiting": "Hello — I'll show my words here."
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": {
+      "sunrise": "Sunrise",
+      "ocean": "Ocean",
+      "berry": "Berry",
+      "lagoon": "Lagoon",
+      "midnight": "Midnight",
+      "contrast": "High contrast"
+    },
+    "size": {
+      "normal": "Normal text",
+      "large": "Large text",
+      "xlarge": "Extra large text"
+    },
+    "reduceMotion": "Reduce motion",
+    "language": "Language and region",
+    "mic": {
+      "title": "Microphone",
+      "label": "Microphone input",
+      "default": "Built-in microphone (recommended)",
+      "unnamed": "Microphone {{n}}",
+      "bluetooth": "Bluetooth earbuds switch the microphone to the earbuds. They hear you, but not the people in the room."
+    },
+    "voice": {
+      "title": "Voice",
+      "label": "Speaking voice",
+      "auto": "Automatic for my language",
+      "preview": "Preview voice",
+      "sample": "Hello, this is how I sound.",
+      "greyNote": "You can change the voice once your voice is verified."
+    },
+    "style": {
+      "title": "Conversation style",
+      "casual": "Casual",
+      "formal": "Formal",
+      "short": "Short replies",
+      "fuller": "Fuller replies",
+      "floor": "Say “Can I add something?” first when I join in"
+    },
+    "profile": "About me",
+    "intros": {
+      "title": "Introductions",
+      "draft": "Draft again from my profile",
+      "bystander": "Keep the line that says the app listens and doesn't record. It tells people nearby what the app does."
+    },
+    "phrases": {
+      "title": "Quick phrases",
+      "label": "One phrase per line (up to {{max}})",
+      "tooMany": "Only the first {{max}} are kept.",
+      "reset": "Use the default phrases"
+    },
+    "goals": {
+      "title": "Saved goals",
+      "new": "New goal",
+      "steps": "Steps (optional, separated by commas)"
+    },
+    "models": {
+      "title": "AI models",
+      "unavailable": "Model information is not available right now.",
+      "mock": "Demo mode: no AI models are used.",
+      "missing": "(not available: {{list}})",
+      "refresh": "Check models again",
+      "task": {
+        "stt": "Speech to text",
+        "understand": "Understanding",
+        "generate": "Replies",
+        "escalate": "Backup",
+        "tts": "Text to speech"
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "learn": "Learn which replies I prefer (on this account, only when my voice is verified)",
+      "adapt": "Improve trigger sounds from my confirmed choices",
+      "deleteVoice": "Delete my voice data",
+      "deleteConfirm": "Delete your voiceprint and trigger sounds? You can set them up again later.",
+      "deleted": "Your voice data has been deleted.",
+      "deleteFailed": "Could not delete right now. Please try again.",
+      "deletePrefs": "Delete my learned preferences",
+      "prefsDeleted": "Learned preferences deleted.",
+      "summary": "Conversations are not recorded or stored. What others say is sent to AI services through OpenRouter, using only providers that don't keep data. Your voiceprint is stored encrypted and is never sent to AI services."
+    },
+    "about": {
+      "title": "About and help",
+      "dev": "Show developer panel",
+      "setupAgain": "Run setup again",
+      "signOut": "Sign out"
+    }
+  },
+  "profile": {
+    "name": "Full name",
+    "preferred_name": "What people should call me",
+    "cause": "What affects my speech (optional)",
+    "causeHint": "Used only in your introductions, e.g. “a stroke”.",
+    "facts": "Personal details",
+    "factsHint": "Only used in replies when your voice is verified. Mark private things as sensitive.",
+    "factLabel": "Label (e.g. Postcode)",
+    "factValue": "Value",
+    "sensitive": "Sensitive",
+    "addFact": "Add a detail"
+  },
+  "onboarding": {
+    "stepOf": "Step {{n}} of {{total}}",
+    "consent": {
+      "title": "Welcome to SpeakMark",
+      "points": [
+        "SpeakMark listens to the conversation and suggests 4 things you could say. You choose, and it speaks for you.",
+        "Nothing is recorded. The conversation is kept only while it is happening and is deleted when you end it.",
+        "What other people say is sent to AI services through OpenRouter, using only providers that don't keep data.",
+        "If you set up your voice, a voiceprint is stored encrypted on our server. It is never sent to AI services. You can delete it at any time in Settings.",
+        "Please tell people near you that the app is listening. Your introduction does this for you."
+      ],
+      "agree": "I understand and agree"
+    },
+    "language": {
+      "title": "Choose your language"
+    },
+    "profile": {
+      "title": "About you",
+      "hint": "This helps SpeakMark introduce you and suggest replies. A helper can fill this in with you. Everything is optional."
+    },
+    "voice": {
+      "title": "Set up your voice",
+      "body": "Take about 3 minutes to teach SpeakMark your voice: the sounds A, K, M and U, three short phrases and five words you often use. Then you can choose replies by voice, and your personal details are only used when it's you.",
+      "start": "Set up my voice",
+      "later": "Later — I'll tap to choose"
+    }
+  },
+  "signin": {
+    "title": "Sign in",
+    "email": "Email",
+    "passcode": "Passcode (at least 6 characters)",
+    "invite": "Invite code (first sign-in only)",
+    "inviteHint": "On your first sign-in, enter the invite code you were given and choose a passcode.",
+    "submit": "Sign in",
+    "failed": "Email, passcode or invite code not recognised."
+  },
+  "safety": {
+    "emergency": "SpeakMark is not designed for emergency calls (999, 112). In an emergency, use another way to get help.",
+    "phoneCalls": "Phone calls: run the call on another device on speaker (a landline, a second phone or a laptop) and keep SpeakMark next to it."
+  },
+  "errors": {
+    "reconnecting": "Connection lost — reconnecting…",
+    "offline": "Offline — using your device's voice and saved phrases.",
+    "usageLimit": "You've reached today's limit. Quick phrases and typing still work.",
+    "generic": "Something went wrong. Please try again.",
+    "code": {
+      "voice_disabled": "Voice not recognised — tap a reply instead.",
+      "stale_set": "Those options were replaced — choose from the new ones.",
+      "bad_llm_output": "No suggestions this time. Use a quick phrase or type instead.",
+      "llm_unavailable": "Suggestions are slow right now. Use a quick phrase or type instead.",
+      "stt_failed": "I couldn't hear that clearly.",
+      "tts_failed": "Couldn't play the voice. The words are shown on screen.",
+      "usage_limit": "You've reached today's limit. Quick phrases and typing still work."
+    }
+  },
+  "dev": {
+    "title": "Developer",
+    "mock": "Mock controls",
+    "script": {
+      "northbank": "Northbank phone menu",
+      "gp": "GP appointment"
+    },
+    "next": "Skip step",
+    "ownerShort": "Owner: short sound",
+    "ownerSaysA": "Owner says “A”",
+    "strangerShort": "Stranger: “Hello?”",
+    "text": "Text to simulate",
+    "asPerson": "As Person {{n}}",
+    "asOwnerWords": "As owner (simple words)",
+    "latency": "Latency (ms)",
+    "step": "Step",
+    "events": "Pipeline events"
+  }
+}

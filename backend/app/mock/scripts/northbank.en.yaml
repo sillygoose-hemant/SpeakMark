@@ -1,0 +1,39 @@
+title: Northbank — lost card (phone menu)
+mode: automated_system
+goal: Report a lost card
+goal_steps: [Reach cards, Card lost, Card number, Replacement, Done]
+speakers:
+  ivr: Northbank
+steps:
+  - speaker: ivr
+    text: "Welcome to Northbank. Please choose from the following. For balances, press 1. Payments, 2. Cards, 3. Loans, 4. Mortgages, 5. Savings, 6. To report fraud, press 7."
+    kind: menu
+    utterance_type: prompt
+    intent: main menu
+    menu_items: [Balances, Payments, Cards, Loans, Mortgages, Savings, Report fraud]
+    options: [["Cards", "Three. Cards."], ["Report fraud", "Seven. Report fraud."], ["Payments", "Two. Payments."], ["More choices…"]]
+    progress: 1
+  - speaker: ivr
+    text: "Cards. Is your card lost, stolen, or damaged?"
+    utterance_type: question
+    intent: card problem
+    options: [["It's lost."], ["It's stolen."], ["It's damaged."], ["Please repeat that."]]
+    progress: 2
+  - speaker: ivr
+    text: "Please say or enter the last four digits of your card."
+    utterance_type: prompt
+    intent: card number
+    options: [["4821", "four, eight, two, one", sensitive], ["I don't know the number."], ["I'll type it on the keypad."], ["Please repeat that."]]
+    progress: 3
+  - speaker: ivr
+    text: "Thank you. Your card ending 4821 is now blocked. Shall we send a new card to your home address?"
+    utterance_type: question
+    intent: replacement card
+    options: [["Yes, please."], ["No, thank you."], ["Send it to another address."], ["Can I speak to a person?"]]
+    progress: 4
+  - speaker: ivr
+    text: "Your new card will arrive in 3 to 5 working days. Is there anything else I can help with?"
+    utterance_type: question
+    intent: anything else
+    options: [["No, that's everything. Thank you."], ["Yes, something else."], ["Can I speak to a person?"], ["Please repeat that."]]
+    progress: 5

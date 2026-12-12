@@ -30,7 +30,7 @@ class Settings(BaseSettings):
     speakmark_data_key: str = ""
     speakmark_db_url: str = f"sqlite:///{BACKEND_DIR / 'data' / 'speakmark.db'}"
     speakmark_default_locale: str = "en-GB"
-    speakmark_allow_open_signup: bool = False
+    speakmark_require_auth: bool | None = None  # default: required unless in mock mode
     speakmark_cookie_secure: bool = True
     speaker_required_streak: int = 2
     speaker_timeout_s: float = 60.0
@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     @property
     def mock(self) -> bool:
         return self.speakmark_mock or not self.openrouter_api_key
+
+    @property
+    def require_auth(self) -> bool:
+        if self.speakmark_require_auth is not None:
+            return self.speakmark_require_auth
+        return not self.mock
 
 
 class TaskModels(BaseModel):

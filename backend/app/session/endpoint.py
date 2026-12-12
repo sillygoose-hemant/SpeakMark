@@ -1,0 +1,119 @@
+"""/ws/session: one Conversation per WebSocket connection (brief §14)."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+
+from fastapi import WebSocket, WebSocketDisconnect
+from pydantic import ValidationError
+from sqlmodel import Session
+
+from app import userstore
+from app.auth import user_for_websocket
+from app.config import get_settings
+from app.db import engine
+from app.mock.driver import SCRIPT_NAMES, MockDriver, inject
+from app.providers.mock import MockProviders
+from app.schemas import ws
+from app.session.conversation import Conversation, UserContext
+from app.speaker.status import SpeakerStatusMachine, StatusConfig
+
+log = logging.getLogger("speakmark.ws")
+
+
+def status_config() -> StatusConfig:
+    s = get_settings()
+    return StatusConfig(required_streak=s.speaker_required_streak, timeout_s=s.speaker_timeout_s)
+
+
+def load_user(user_id: str, locale: str, mock: bool) -> UserContext:
+    """Profile, introductions and goals for this user. Mock mode falls back to the demo."""
+    with Session(engine()) as db:
+        profile = userstore.get_profile(db, user_id, mock=mock, locale=locale)
+        intros = userstore.get_intros(db, user_id, locale)
+        goals = userstore.get_goals(db, user_id)
+        vp = userstore.voice_profile(db, user_id)
+    return UserContext(
+        user_id=user_id,
+        profile=profile,
+        intros=intros,
+        goals=goals,
+        has_voice_profile=vp is not None or mock,
+        voice_threshold=vp.threshold if vp else (0.6 if mock else None),
+    )
+
+
+async def session(websocket: WebSocket) -> None:
+    settings = get_settings()
+    await websocket.accept()
+    lock = asyncio.Lock()
+
+    async def send_json(msg: ws.Msg) -> None:
+        async with lock:
+            await websocket.send_text(msg.model_dump_json())
+
+    async def send_bytes(data: bytes) -> None:
+        async with lock:
+            await websocket.send_bytes(data)
+
+    try:
+        hello = ws.Hello.model_validate_json(await websocket.receive_text())
+    except (ValidationError, WebSocketDisconnect):
+        await websocket.close(code=4400)
+        return
+
+    mock = settings.mock
+    dev = settings.speakmark_dev or hello.settings.dev
+    account = user_for_websocket(dict(websocket.cookies))
+    if account is None:
+        await send_json(ws.Error(code="unauthorized", message="Please sign in."))
+        await websocket.close(code=4401)
+        return
+    user = load_user(account.id, hello.locale, mock)
+    status = SpeakerStatusMachine(
+        status_config(), has_profile=user.has_voice_profile, threshold=user.voice_threshold
+    )
+    providers = MockProviders(settings.speakmark_mock_delay_ms)
+    conv = Conversation(
+        send_json=send_json,
+        send_bytes=send_bytes,
+        providers=providers,
+        user=user,
+        status=status,
+        mock=mock,
+        dev=dev,
+        locale=hello.locale,
+    )
+    driver = MockDriver(conv, providers, settings.speakmark_mock_delay_ms) if mock else None
+    if mock:
+        status.force("verified")
+    await conv.start(hello, list(SCRIPT_NAMES) if mock else [])
+
+    try:
+        while True:
+            frame = await websocket.receive()
+            if frame["type"] == "websocket.disconnect":
+                break
+            if (text := frame.get("text")) is None:
+                continue  # binary audio frames: Phase 2
+            try:
+                msg = ws.client_message_adapter.validate_json(text)
+            except ValidationError as e:
+                await send_json(ws.Error(code="bad_message", message=str(e.errors()[:1])))
+                continue
+            if isinstance(msg, ws.MockScript | ws.MockNext | ws.MockInject):
+                if not (mock or dev):
+                    await send_json(ws.Error(code="forbidden", message="Mock controls are off."))
+                elif isinstance(msg, ws.MockScript) and driver:
+                    conv.spawn(driver.start(msg.name))
+                elif isinstance(msg, ws.MockNext) and driver:
+                    conv.spawn(driver.next())
+                elif isinstance(msg, ws.MockInject):
+                    conv.spawn(inject(conv, msg))
+                continue
+            conv.spawn(conv.handle(msg))
+    except WebSocketDisconnect:
+        pass
+    finally:
+        await conv.close()

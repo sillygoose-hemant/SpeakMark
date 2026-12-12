@@ -1,0 +1,47 @@
+title: GP appointment (Dr. Patel and a nurse)
+mode: people
+goal: Knee pain check-up
+goal_steps: [Introduce myself, Explain the problem, Agree a plan, Done]
+steps:
+  - wait: introduce
+    progress: 1
+  - speaker: p1
+    text: "Hello Maria, I'm Dr. Patel. Thanks for explaining. What brings you in today?"
+    utterance_type: question
+    intent: reason for visit
+    detected_name: Dr. Patel
+    options: [["My right knee has been hurting."], ["I need a repeat prescription."], ["I've been feeling very tired."], ["Can you give me a moment?"]]
+  - speaker: p2
+    text: "Hi, I'm Jo, the practice nurse. Doctor, shall I get the blood pressure cuff?"
+    utterance_type: question
+    addressed: "no"
+    intent: nurse asks doctor
+    detected_name: Jo
+  - speaker: p1
+    text: "Yes please, Jo. Thank you."
+    utterance_type: statement
+    addressed: "no"
+    intent: doctor answers nurse
+  - wait: join_in
+    kind: contribution
+    options: [["It hurts most on the stairs."], ["It started about two weeks ago."], ["Painkillers aren't helping much."], ["Can I ask a question first?"]]
+    progress: 2
+  - speaker: p1
+    text: "Thank you, that's helpful. And how are you feeling in yourself, Maria?"
+    utterance_type: question
+    intent: how are you
+    options: [["I'm feeling okay, thanks."], ["Quite tired, to be honest."], ["A bit worried about my knee."], ["Could you say that again?"]]
+    on_expand:
+      "me good": [["I'm doing well, thank you."], ["I'm good, thanks. How about you?"], ["I'm fine today, thanks for asking."], ["Good, thanks. It's nice to see you."]]
+  - speaker: p1
+    text: "Good. I'd like to send you for an X-ray. Is Tuesday morning okay?"
+    utterance_type: question
+    intent: book x-ray
+    options: [["Tuesday morning is fine."], ["Could we do the afternoon?"], ["Where is the X-ray done?"], ["Can I check and tell you later?"]]
+    progress: 3
+  - speaker: p2
+    text: "I'll book that for you at the front desk, Maria. Anything else today?"
+    utterance_type: question
+    intent: anything else
+    options: [["No, that's all. Thank you both."], ["Yes, one more question."], ["Can you write that down for me?"], ["Please give me a moment."]]
+    progress: 4

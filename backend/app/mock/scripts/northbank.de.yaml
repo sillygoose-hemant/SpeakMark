@@ -1,0 +1,39 @@
+title: Northbank — Karte verloren (Telefonmenü)
+mode: automated_system
+goal: Verlorene Karte melden
+goal_steps: [Zu Karten, Karte verloren, Kartennummer, Ersatzkarte, Fertig]
+speakers:
+  ivr: Northbank
+steps:
+  - speaker: ivr
+    text: "Willkommen bei der Northbank. Bitte wählen Sie. Kontostand, drücken Sie die 1. Überweisungen, 2. Karten, 3. Kredite, 4. Baufinanzierung, 5. Sparen, 6. Betrug melden, drücken Sie die 7."
+    kind: menu
+    utterance_type: prompt
+    intent: Hauptmenü
+    menu_items: [Kontostand, Überweisungen, Karten, Kredite, Baufinanzierung, Sparen, Betrug melden]
+    options: [["Karten", "Drei. Karten."], ["Betrug melden", "Sieben. Betrug melden."], ["Überweisungen", "Zwei. Überweisungen."], ["Weitere Auswahl…"]]
+    progress: 1
+  - speaker: ivr
+    text: "Karten. Ist Ihre Karte verloren, gestohlen oder beschädigt?"
+    utterance_type: question
+    intent: Kartenproblem
+    options: [["Sie ist verloren."], ["Sie wurde gestohlen."], ["Sie ist beschädigt."], ["Bitte wiederholen Sie das."]]
+    progress: 2
+  - speaker: ivr
+    text: "Bitte nennen oder tippen Sie die letzten vier Ziffern Ihrer Karte."
+    utterance_type: prompt
+    intent: Kartennummer
+    options: [["4821", "vier, acht, zwei, eins", sensitive], ["Ich kenne die Nummer nicht."], ["Ich tippe sie auf der Tastatur ein."], ["Bitte wiederholen Sie das."]]
+    progress: 3
+  - speaker: ivr
+    text: "Vielen Dank. Ihre Karte mit der Endung 4821 ist jetzt gesperrt. Sollen wir eine neue Karte an Ihre Wohnadresse senden?"
+    utterance_type: question
+    intent: Ersatzkarte
+    options: [["Ja, bitte."], ["Nein, danke."], ["Bitte an eine andere Adresse."], ["Kann ich mit einem Menschen sprechen?"]]
+    progress: 4
+  - speaker: ivr
+    text: "Ihre neue Karte kommt in 3 bis 5 Werktagen. Kann ich sonst noch etwas für Sie tun?"
+    utterance_type: question
+    intent: sonst noch etwas
+    options: [["Nein, das ist alles. Vielen Dank."], ["Ja, noch etwas anderes."], ["Kann ich mit einem Menschen sprechen?"], ["Bitte wiederholen Sie das."]]
+    progress: 5

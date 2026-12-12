@@ -39,6 +39,7 @@ format:
 # Regenerate frontend/src/types/ws.ts from backend/app/schemas/ws.py.
 types:
 	cd backend && uv run python scripts/gen_ws_types.py ../frontend/src/types/ws.ts
+	cd frontend && pnpm exec prettier --write src/types/ws.ts
 
 # Pilot deployment on one VM (see README "Deploy").
 deploy:

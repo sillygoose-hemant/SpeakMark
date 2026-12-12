@@ -1,1 +1,8 @@
-{}
+{
+  "safety": {
+    "emergency": "SpeakMark is not designed for emergency calls (112). In an emergency, use another way to get help."
+  },
+  "profile": {
+    "factLabel": "Label (e.g. PIN code)"
+  }
+}

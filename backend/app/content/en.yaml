@@ -1,0 +1,38 @@
+# Server-side phrases for English locales (en-GB, en-US, en-IN). Spoken via TTS.
+floor_phrase: "Can I add something?"
+more_choices: "More choices…"
+back_to_first: "Back to the first choices"
+menu_pad: ["Please repeat the menu.", "Speak to an adviser."]
+unclear_reply: "Sorry, could you repeat that?"
+unclear_expand: "Sorry, let me try that again."
+safe_pii: "I'll type it in instead."
+owner_label_default: "You"
+person: "Person {n}"
+starters:
+  people:
+    morning:
+      - ["Good morning, how are you?", "Nice to meet you.", "Can I ask you something?", "Excuse me, I need some help."]
+      - ["Good morning!", "Do you have a minute?", "I have a question.", "Please give me a moment."]
+    afternoon:
+      - ["Good afternoon, how are you?", "Nice to meet you.", "Can I ask you something?", "Excuse me, I need some help."]
+      - ["Hello, how's your day going?", "Do you have a minute?", "I have a question.", "Please give me a moment."]
+    evening:
+      - ["Good evening, how are you?", "Nice to meet you.", "Can I ask you something?", "Excuse me, I need some help."]
+      - ["Hello, how was your day?", "Do you have a minute?", "I have a question.", "Please give me a moment."]
+  automated_system:
+    any:
+      - ["Speak to an adviser.", "Main menu.", "Repeat that, please.", "Help."]
+      - ["Agent.", "Go back.", "Start again.", "I don't know."]
+goal_starter_a:
+  people: "I'm here about {goal}."
+  automated_system: "{goal}."
+intro_templates:
+  short: "Hi, I'm {name}. This app speaks for me."
+  standard: "Hi, I'm {name}. My speech is affected{cause}, so this app speaks for me. I understand everything, so please talk to me, not the phone. It listens to help me reply and doesn't record."
+  first_meeting: "Hello, nice to meet you. I'm {name}. My speech is affected{cause}, so I use this app to talk. I understand everything you say, so please speak to me directly. The app listens only to help me reply, and it doesn't record anything."
+intro_cause: " by {cause}"
+generic:
+  reply_question: ["Yes, please.", "No, thank you.", "I'm not sure.", "Could you repeat that?"]
+  reply_statement: ["Okay, thank you.", "I see.", "That's good to know.", "Could you say that again?"]
+  contribution: ["I'd like to add something.", "I agree with that.", "I have a question.", "Could you explain that again?"]
+  expand: ["{words}.", "{words}, thank you.", "I'd like to say: {words}.", "Sorry, let me try that again."]

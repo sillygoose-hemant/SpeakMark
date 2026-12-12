@@ -1,3 +1,224 @@
+/* SpeakMark design tokens (brief §17). Themes set --g1/--g2 and surface colours. */
 :root {
-  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --key-A: #2f6fe4;
+  --key-K: #e8590c;
+  --key-M: #8b47e0;
+  --key-U: #0a9cab;
+  --ok: #1f9d55;
+  --grey: #8a9399;
+  --danger: #c92a2a;
+  --scale: 1;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --gap: 10px;
+  --option-min: 88px;
+  --shadow: 0 6px 20px rgb(20 20 40 / 0.1);
+  --shadow-lg: 0 24px 60px rgb(20 20 40 / 0.22);
+  --focus: 0 0 0 3px var(--surface), 0 0 0 6px var(--focus-ring);
+
+  /* Sunrise (default), light */
+  --g1: #ff5a3c;
+  --g2: #ffa41b;
+  --accent-ink: #b8341b; /* accent usable as text on light surfaces (≥4.5:1) */
+  --accent-soft: #fff0e8;
+  --bg: #fff8f3;
+  --surface: #ffffff;
+  --surface-2: #fbf1ea;
+  --text: #1f1b2d;
+  --text-muted: #5c5668;
+  --border: #eadfd6;
+  --focus-ring: #1f1b2d;
+  --on-grad: #ffffff;
+  --tint-1: #e8f0ff;
+  --tint-2: #f1e8ff;
+  --tint-3: #e3f6f3;
+  --tint-4: #fff3d6;
+  --tint-5: #ffe6ef;
+  --tint-6: #ecefe3;
+  color-scheme: light;
+}
+
+:root[data-theme="ocean"] {
+  --g1: #0061ff;
+  --g2: #00b4d8;
+  --accent-ink: #0050d4;
+  --accent-soft: #e6f1ff;
+  --bg: #f3f8ff;
+  --surface-2: #eaf2fc;
+  --border: #d6e3f3;
+}
+:root[data-theme="berry"] {
+  --g1: #d61f8a;
+  --g2: #ff6a5c;
+  --accent-ink: #b01570;
+  --accent-soft: #ffe8f3;
+  --bg: #fff5f8;
+  --surface-2: #fbedf3;
+  --border: #f0d9e4;
+}
+:root[data-theme="lagoon"] {
+  --g1: #0f3b48;
+  --g2: #0c8f9c;
+  --accent-ink: #0b5e69;
+  --accent-soft: #e1f3f4;
+  --bg: #f1f8f8;
+  --surface-2: #e6f1f1;
+  --border: #d2e4e4;
+}
+
+/* Dark variants follow the system for the gradient themes. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="contrast"]) {
+    --bg: #12131c;
+    --surface: #1c1e2b;
+    --surface-2: #242737;
+    --text: #f3f1f8;
+    --text-muted: #b4b0c2;
+    --border: #33364a;
+    --focus-ring: #ffffff;
+    --accent-soft: #2a2232;
+    --accent-ink: #ffb199;
+    --tint-1: #1f2b48;
+    --tint-2: #2c2245;
+    --tint-3: #183530;
+    --tint-4: #3a3119;
+    --tint-5: #3d2030;
+    --tint-6: #2a2f22;
+    --shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+    color-scheme: dark;
+  }
+  :root[data-theme="ocean"]:not([data-theme="contrast"]) {
+    --accent-ink: #8cc4ff;
+  }
+  :root[data-theme="berry"] {
+    --accent-ink: #ff9fcf;
+  }
+  :root[data-theme="lagoon"] {
+    --accent-ink: #7fd9e0;
+  }
+}
+
+/* Midnight is always dark. */
+:root[data-theme="midnight"] {
+  --g1: #1d2b6b;
+  --g2: #1f7a8c;
+  --bg: #0d1126;
+  --surface: #161b38;
+  --surface-2: #1e2447;
+  --text: #eef1ff;
+  --text-muted: #aab2d6;
+  --border: #2d3561;
+  --focus-ring: #ffffff;
+  --accent-soft: #1c2b52;
+  --accent-ink: #9fd4e0;
+  --tint-1: #1f2b5a;
+  --tint-2: #2c2259;
+  --tint-3: #173a3e;
+  --tint-4: #3a3420;
+  --tint-5: #3d2040;
+  --tint-6: #262f2c;
+  --shadow: 0 6px 20px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+/* High contrast: black, white and yellow; letters keep their colours with white rings. */
+:root[data-theme="contrast"] {
+  --g1: #000000;
+  --g2: #000000;
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #111111;
+  --text: #ffffff;
+  --text-muted: #ffffff;
+  --border: #ffffff;
+  --focus-ring: #ffd400;
+  --accent-soft: #000000;
+  --accent-ink: #ffd400;
+  --on-grad: #ffd400;
+  --tint-1: #000000;
+  --tint-2: #000000;
+  --tint-3: #000000;
+  --tint-4: #000000;
+  --tint-5: #000000;
+  --tint-6: #000000;
+  --shadow: none;
+  --shadow-lg: none;
+  color-scheme: dark;
+}
+
+:root[data-size="large"] {
+  --scale: 1.14;
+}
+:root[data-size="xlarge"] {
+  --scale: 1.3;
+}
+
+html {
+  font-size: calc(100% * var(--scale));
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+input,
+select,
+textarea {
+  font-size: max(16px, 1rem); /* no iOS zoom, brief §18 */
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--radius-sm);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Motion: everything below is disabled under reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
 }

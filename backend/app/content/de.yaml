@@ -1,0 +1,38 @@
+# Server-side phrases for de-DE. Spoken via TTS. Strings needing native review: docs/i18n-review.md
+floor_phrase: "Darf ich etwas ergänzen?"
+more_choices: "Weitere Auswahl…"
+back_to_first: "Zurück zur ersten Auswahl"
+menu_pad: ["Bitte das Menü wiederholen.", "Mit einem Mitarbeiter sprechen."]
+unclear_reply: "Entschuldigung, können Sie das wiederholen?"
+unclear_expand: "Entschuldigung, ich versuche es noch einmal."
+safe_pii: "Ich tippe es lieber ein."
+owner_label_default: "Ich"
+person: "Person {n}"
+starters:
+  people:
+    morning:
+      - ["Guten Morgen, wie geht es Ihnen?", "Schön, Sie kennenzulernen.", "Darf ich Sie etwas fragen?", "Entschuldigung, ich brauche Hilfe."]
+      - ["Guten Morgen!", "Haben Sie kurz Zeit?", "Ich habe eine Frage.", "Einen Moment bitte."]
+    afternoon:
+      - ["Guten Tag, wie geht es Ihnen?", "Schön, Sie kennenzulernen.", "Darf ich Sie etwas fragen?", "Entschuldigung, ich brauche Hilfe."]
+      - ["Hallo, wie läuft Ihr Tag?", "Haben Sie kurz Zeit?", "Ich habe eine Frage.", "Einen Moment bitte."]
+    evening:
+      - ["Guten Abend, wie geht es Ihnen?", "Schön, Sie kennenzulernen.", "Darf ich Sie etwas fragen?", "Entschuldigung, ich brauche Hilfe."]
+      - ["Hallo, wie war Ihr Tag?", "Haben Sie kurz Zeit?", "Ich habe eine Frage.", "Einen Moment bitte."]
+  automated_system:
+    any:
+      - ["Mit einem Mitarbeiter sprechen.", "Hauptmenü.", "Bitte wiederholen.", "Hilfe."]
+      - ["Kundenberater.", "Zurück.", "Von vorne beginnen.", "Ich weiß es nicht."]
+goal_starter_a:
+  people: "Ich bin wegen {goal} hier."
+  automated_system: "{goal}."
+intro_templates:
+  short: "Hallo, ich bin {name}. Diese App spricht für mich."
+  standard: "Hallo, ich bin {name}. Meine Sprache ist{cause} beeinträchtigt, deshalb spricht diese App für mich. Ich verstehe alles, bitte sprechen Sie mit mir, nicht mit dem Handy. Die App hört zu, um mir beim Antworten zu helfen, und nimmt nichts auf."
+  first_meeting: "Hallo, schön, Sie kennenzulernen. Ich bin {name}. Meine Sprache ist{cause} beeinträchtigt, deshalb nutze ich diese App zum Sprechen. Ich verstehe alles, was Sie sagen, bitte sprechen Sie direkt mit mir. Die App hört nur zu, um mir beim Antworten zu helfen, und nimmt nichts auf."
+intro_cause: " durch {cause}"
+generic:
+  reply_question: ["Ja, bitte.", "Nein, danke.", "Ich bin mir nicht sicher.", "Können Sie das wiederholen?"]
+  reply_statement: ["Okay, danke.", "Ich verstehe.", "Gut zu wissen.", "Können Sie das noch einmal sagen?"]
+  contribution: ["Ich möchte etwas ergänzen.", "Da stimme ich zu.", "Ich habe eine Frage.", "Können Sie das noch einmal erklären?"]
+  expand: ["{words}.", "{words}, danke.", "Ich möchte sagen: {words}.", "Entschuldigung, ich versuche es noch einmal."]

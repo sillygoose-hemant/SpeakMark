@@ -1,6 +1,367 @@
 {
   "app": {
     "name": "SpeakMark",
-    "tagline": "Wählen Sie, was Sie sagen möchten. SpeakMark spricht es für Sie."
+    "tagline": "Sie wählen, was Sie sagen möchten. SpeakMark spricht es für Sie.",
+    "demo": "Demo"
+  },
+  "common": {
+    "close": "Schließen",
+    "continue": "Weiter",
+    "skip": "Jetzt überspringen",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "add": "Hinzufügen",
+    "remove": "Entfernen",
+    "loading": "Wird geladen…",
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "done": "Fertig"
+  },
+  "locales": {
+    "en-GB": "English (UK)",
+    "en-US": "English (US)",
+    "en-IN": "English (India)",
+    "de-DE": "Deutsch (Deutschland)"
+  },
+  "header": {
+    "settings": "Einstellungen",
+    "modeLabel": "Gesprächsart",
+    "mode": {
+      "people": "Menschen",
+      "automated_system": "Automatisch"
+    }
+  },
+  "pill": {
+    "verified": "{{name}} ✓",
+    "unknown": "Unbekannt",
+    "you": "Ich",
+    "aria": "Stimmstatus: {{status}}. Details öffnen."
+  },
+  "status": {
+    "title": "Stimmstatus",
+    "verified": "Erkannt als {{name}}",
+    "unknown": "Stimme nicht bestätigt",
+    "lastScore": "Letzter Übereinstimmungswert",
+    "threshold": "Ihr Schwellenwert",
+    "lastVerified": "Zuletzt bestätigt",
+    "streak": "Treffer in Folge",
+    "never": "Noch nicht",
+    "enabledTitle": "Wenn bestätigt",
+    "enabled": {
+      "voiceSelect": "Auswahl durch Sagen von A, K, M oder U",
+      "listenMe": "Einfache Wörter aus Ihrer Stimme",
+      "personal": "Persönliche Angaben in Antworten",
+      "preferences": "Ihre bevorzugten Formulierungen",
+      "voice": "Ihre gewählte Stimme"
+    },
+    "on": "an",
+    "off": "aus",
+    "greyNote": "Tippen funktioniert immer. Persönliche Angaben bleiben verborgen, bis Ihre Stimme bestätigt ist.",
+    "reverify": "Erneut prüfen: A, K, M, U sagen",
+    "reverifyListening": "Sagen Sie jetzt A, K, M, U…",
+    "notEnrolled": "Richten Sie Ihre Stimme in den Einstellungen ein, um Sprachfunktionen zu nutzen.",
+    "reason": {
+      "no_profile": "Noch kein Stimmprofil.",
+      "timeout": "Ihre Stimme war eine Weile nicht zu hören.",
+      "reverify_failed": "Die Prüfung hat nicht gepasst. Bitte versuchen Sie es noch einmal.",
+      "short_fail": "Kurze Laute passten nicht zu Ihrer Stimme.",
+      "manual": "Ausgeschaltet."
+    }
+  },
+  "goal": {
+    "label": "Ziel",
+    "add": "Ziel oder Thema hinzufügen (optional)",
+    "title": "Ziel oder Thema",
+    "inputLabel": "Was möchten Sie erledigen?",
+    "placeholder": "z. B. Verlorene Karte melden",
+    "set": "Ziel festlegen",
+    "clear": "Ziel entfernen",
+    "saved": "Gespeicherte Ziele",
+    "progress": "{{done}} von {{total}} Schritten erledigt",
+    "stepDone": "erledigt",
+    "stepTodo": "offen",
+    "complete": "Ziel erreicht!"
+  },
+  "transcript": {
+    "label": "Gespräch",
+    "empty": "Hier erscheint das Gespräch. Schalten Sie das Zuhören ein oder wählen Sie unten einen Einstieg.",
+    "tag": {
+      "question": "Frage",
+      "statement": "Aussage",
+      "prompt": "Aufforderung",
+      "menu": "Menüansage"
+    },
+    "addressedToYou": "An Sie",
+    "shownOnly": "Nur gezeigt",
+    "showToPerson": "Der Person zeigen",
+    "renameLabel": "Namensvorschlag",
+    "rename": "{{label}} „{{name}}“ nennen?",
+    "renameYes": "Ja, umbenennen",
+    "renameNo": "Jetzt nicht",
+    "thinking": "Denkt nach…"
+  },
+  "options": {
+    "label": "Was Sie sagen können",
+    "title": {
+      "starter": "Gespräch beginnen",
+      "reply": "Antworten",
+      "replyTo": "Antwort an {{name}}",
+      "contribution": "Etwas sagen",
+      "expansion": "Aus „{{text}}“",
+      "menu": "Menüauswahl",
+      "menuPage": "Menüauswahl {{start}}–{{end}} von {{total}}"
+    },
+    "aria": "{{key}}: {{text}}",
+    "previous": "Vorherige Auswahl",
+    "refresh": "Neue Einstiege",
+    "moreChoices": "Weitere Auswahl",
+    "noReply": "Keine Antwort nötig",
+    "piiHidden": "Persönliche Angabe verborgen, bis Ihre Stimme bestätigt ist",
+    "showOnly": "Nur zeigen",
+    "showOnlyAria": "„{{text}}“ zeigen, ohne es zu sprechen",
+    "confirm": "Meinten Sie {{key}}? Zum Bestätigen antippen.",
+    "empty": "Hier erscheinen Vorschläge, wenn jemand mit Ihnen spricht.",
+    "heard": "Verstanden:",
+    "tryAgain": "Noch einmal"
+  },
+  "toolbar": {
+    "label": "Gesprächswerkzeuge",
+    "introduce": "Mich vorstellen",
+    "chooseIntro": "Vorstellung auswählen",
+    "joinIn": "Ich möchte etwas sagen",
+    "listenOthers": "Anderen zuhören",
+    "listenMe": "Mir zuhören",
+    "listenMeGrey": "Pausiert, bis Ihre Stimme bestätigt ist",
+    "partnerView": "Partneransicht",
+    "end": "Gespräch beenden",
+    "endConfirm": "Dieses Gespräch beenden? Es wird nichts gespeichert."
+  },
+  "phrases": {
+    "label": "Schnelle Sätze",
+    "defaults": [
+      "Bitte wiederholen Sie das",
+      "Bitte sprechen Sie langsamer",
+      "Einen Moment bitte",
+      "Bitte nacheinander sprechen",
+      "Bitte sprechen Sie mit mir, nicht mit dem Handy"
+    ],
+    "automated": "Kann ich mit einem Menschen sprechen?"
+  },
+  "textbox": {
+    "label": "Wörter eingeben, um sie zu sprechen oder zu erweitern",
+    "placeholder": "Ein paar Wörter eingeben…",
+    "speak": "Sprechen",
+    "expand": "Erweitern"
+  },
+  "mic": {
+    "turnOn": "Zuhören starten",
+    "turnOff": "Zuhören beenden",
+    "stop": "Sprechen beenden",
+    "state": {
+      "off": "Zuhören ist aus",
+      "listening": "Hört zu",
+      "hearing": "Hört…",
+      "thinking": "Denkt nach…",
+      "choosing": "Wählen Sie, was Sie sagen",
+      "speaking": "Spricht…"
+    },
+    "denied": "Mikrofon blockiert. Erlauben Sie es in den Browser-Einstellungen oder tippen Sie Antworten an."
+  },
+  "intro": {
+    "title": "Mich vorstellen",
+    "version": {
+      "short": "Kurz",
+      "standard": "Standard",
+      "first_meeting": "Erstes Treffen"
+    },
+    "speak": "Das sprechen",
+    "makeDefault": "Als Standard verwenden",
+    "isDefault": "Standard",
+    "editHint": "Ihre Vorstellungen können Sie in den Einstellungen bearbeiten."
+  },
+  "show": {
+    "title": "Der Person zeigen",
+    "turn": "Umdrehen",
+    "notSpoken": "Nur gezeigt – nicht gesprochen"
+  },
+  "partner": {
+    "label": "Text für die andere Person",
+    "waiting": "Hallo – hier zeige ich meine Worte."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "appearance": "Darstellung",
+    "theme": {
+      "sunrise": "Sonnenaufgang",
+      "ocean": "Ozean",
+      "berry": "Beere",
+      "lagoon": "Lagune",
+      "midnight": "Mitternacht",
+      "contrast": "Hoher Kontrast"
+    },
+    "size": {
+      "normal": "Normale Schrift",
+      "large": "Große Schrift",
+      "xlarge": "Sehr große Schrift"
+    },
+    "reduceMotion": "Bewegung reduzieren",
+    "language": "Sprache und Region",
+    "mic": {
+      "title": "Mikrofon",
+      "label": "Mikrofoneingang",
+      "default": "Eingebautes Mikrofon (empfohlen)",
+      "unnamed": "Mikrofon {{n}}",
+      "bluetooth": "Bluetooth-Kopfhörer schalten das Mikrofon auf die Kopfhörer um. Diese hören Sie, aber nicht die Menschen im Raum."
+    },
+    "voice": {
+      "title": "Stimme",
+      "label": "Sprechstimme",
+      "auto": "Automatisch für meine Sprache",
+      "preview": "Stimme anhören",
+      "sample": "Hallo, so klinge ich.",
+      "greyNote": "Sie können die Stimme ändern, sobald Ihre Stimme bestätigt ist."
+    },
+    "style": {
+      "title": "Gesprächsstil",
+      "casual": "Locker",
+      "formal": "Förmlich",
+      "short": "Kurze Antworten",
+      "fuller": "Ausführlichere Antworten",
+      "floor": "Zuerst „Darf ich etwas ergänzen?“ sagen, wenn ich mich einbringe"
+    },
+    "profile": "Über mich",
+    "intros": {
+      "title": "Vorstellungen",
+      "draft": "Neu aus meinem Profil entwerfen",
+      "bystander": "Behalten Sie den Satz, dass die App zuhört und nichts aufnimmt. So wissen Menschen in der Nähe, was die App tut."
+    },
+    "phrases": {
+      "title": "Schnelle Sätze",
+      "label": "Ein Satz pro Zeile (bis zu {{max}})",
+      "tooMany": "Nur die ersten {{max}} werden gespeichert.",
+      "reset": "Standardsätze verwenden"
+    },
+    "goals": {
+      "title": "Gespeicherte Ziele",
+      "new": "Neues Ziel",
+      "steps": "Schritte (optional, durch Kommas getrennt)"
+    },
+    "models": {
+      "title": "KI-Modelle",
+      "unavailable": "Informationen zu den Modellen sind gerade nicht verfügbar.",
+      "mock": "Demomodus: Es werden keine KI-Modelle verwendet.",
+      "missing": "(nicht verfügbar: {{list}})",
+      "refresh": "Modelle erneut prüfen",
+      "task": {
+        "stt": "Sprache zu Text",
+        "understand": "Verstehen",
+        "generate": "Antworten",
+        "escalate": "Reserve",
+        "tts": "Text zu Sprache"
+      }
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "learn": "Lernen, welche Antworten ich bevorzuge (in diesem Konto, nur wenn meine Stimme bestätigt ist)",
+      "adapt": "Auslöselaute aus meinen bestätigten Auswahlen verbessern",
+      "deleteVoice": "Meine Stimmdaten löschen",
+      "deleteConfirm": "Stimmabdruck und Auslöselaute löschen? Sie können sie später neu einrichten.",
+      "deleted": "Ihre Stimmdaten wurden gelöscht.",
+      "deleteFailed": "Löschen ist gerade nicht möglich. Bitte versuchen Sie es erneut.",
+      "deletePrefs": "Gelernte Vorlieben löschen",
+      "prefsDeleted": "Gelernte Vorlieben gelöscht.",
+      "summary": "Gespräche werden weder aufgenommen noch gespeichert. Was andere sagen, wird über OpenRouter an KI-Dienste gesendet – nur an Anbieter, die keine Daten speichern. Ihr Stimmabdruck wird verschlüsselt gespeichert und nie an KI-Dienste gesendet."
+    },
+    "about": {
+      "title": "Über die App und Hilfe",
+      "dev": "Entwicklerbereich anzeigen",
+      "setupAgain": "Einrichtung erneut starten",
+      "signOut": "Abmelden"
+    }
+  },
+  "profile": {
+    "name": "Vollständiger Name",
+    "preferred_name": "Wie man mich ansprechen soll",
+    "cause": "Was meine Sprache beeinträchtigt (optional)",
+    "causeHint": "Wird nur in Ihren Vorstellungen verwendet, z. B. „einen Schlaganfall“.",
+    "facts": "Persönliche Angaben",
+    "factsHint": "Werden nur in Antworten verwendet, wenn Ihre Stimme bestätigt ist. Markieren Sie Privates als vertraulich.",
+    "factLabel": "Bezeichnung (z. B. Postleitzahl)",
+    "factValue": "Wert",
+    "sensitive": "Vertraulich",
+    "addFact": "Angabe hinzufügen"
+  },
+  "onboarding": {
+    "stepOf": "Schritt {{n}} von {{total}}",
+    "consent": {
+      "title": "Willkommen bei SpeakMark",
+      "points": [
+        "SpeakMark hört dem Gespräch zu und schlägt 4 Dinge vor, die Sie sagen könnten. Sie wählen, und die App spricht für Sie.",
+        "Es wird nichts aufgenommen. Das Gespräch wird nur während des Gesprächs behalten und gelöscht, wenn Sie es beenden.",
+        "Was andere Menschen sagen, wird über OpenRouter an KI-Dienste gesendet – nur an Anbieter, die keine Daten speichern.",
+        "Wenn Sie Ihre Stimme einrichten, wird ein Stimmabdruck verschlüsselt auf unserem Server gespeichert. Er wird nie an KI-Dienste gesendet. Sie können ihn jederzeit in den Einstellungen löschen.",
+        "Bitte sagen Sie den Menschen in Ihrer Nähe, dass die App zuhört. Ihre Vorstellung übernimmt das für Sie."
+      ],
+      "agree": "Ich habe das verstanden und bin einverstanden"
+    },
+    "language": {
+      "title": "Wählen Sie Ihre Sprache"
+    },
+    "profile": {
+      "title": "Über Sie",
+      "hint": "Damit kann SpeakMark Sie vorstellen und Antworten vorschlagen. Eine Begleitperson kann das mit Ihnen ausfüllen. Alles ist freiwillig."
+    },
+    "voice": {
+      "title": "Stimme einrichten",
+      "body": "Nehmen Sie sich etwa 3 Minuten Zeit, damit SpeakMark Ihre Stimme kennenlernt: die Laute A, K, M und U, drei kurze Sätze und fünf Wörter, die Sie oft benutzen. Dann können Sie Antworten per Stimme wählen, und Ihre persönlichen Angaben werden nur verwendet, wenn Sie es sind.",
+      "start": "Meine Stimme einrichten",
+      "later": "Später – ich wähle durch Tippen"
+    }
+  },
+  "signin": {
+    "title": "Anmelden",
+    "email": "E-Mail",
+    "passcode": "Passwort (mindestens 6 Zeichen)",
+    "invite": "Einladungscode (nur bei der ersten Anmeldung)",
+    "inviteHint": "Geben Sie bei der ersten Anmeldung Ihren Einladungscode ein und wählen Sie ein Passwort.",
+    "submit": "Anmelden",
+    "failed": "E-Mail, Passwort oder Einladungscode nicht erkannt."
+  },
+  "safety": {
+    "emergency": "SpeakMark ist nicht für Notrufe (112) gedacht. Nutzen Sie im Notfall einen anderen Weg, um Hilfe zu holen.",
+    "phoneCalls": "Telefonate: Führen Sie das Gespräch auf einem anderen Gerät mit Lautsprecher (Festnetz, zweites Handy oder Laptop) und legen Sie SpeakMark daneben."
+  },
+  "errors": {
+    "reconnecting": "Verbindung unterbrochen – wird wiederhergestellt…",
+    "offline": "Offline – es werden die Gerätestimme und gespeicherte Sätze verwendet.",
+    "usageLimit": "Sie haben das heutige Limit erreicht. Schnelle Sätze und Tippen funktionieren weiterhin.",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "code": {
+      "voice_disabled": "Stimme nicht erkannt – bitte tippen Sie eine Antwort an.",
+      "stale_set": "Diese Auswahl wurde ersetzt – bitte wählen Sie aus der neuen.",
+      "bad_llm_output": "Diesmal keine Vorschläge. Nutzen Sie einen schnellen Satz oder tippen Sie.",
+      "llm_unavailable": "Vorschläge dauern gerade lange. Nutzen Sie einen schnellen Satz oder tippen Sie.",
+      "stt_failed": "Das konnte ich nicht deutlich hören.",
+      "tts_failed": "Die Stimme konnte nicht abgespielt werden. Die Worte stehen auf dem Bildschirm.",
+      "usage_limit": "Sie haben das heutige Limit erreicht. Schnelle Sätze und Tippen funktionieren weiterhin."
+    }
+  },
+  "dev": {
+    "title": "Entwickler",
+    "mock": "Demo-Steuerung",
+    "script": {
+      "northbank": "Northbank-Telefonmenü",
+      "gp": "Hausarzttermin"
+    },
+    "next": "Schritt überspringen",
+    "ownerShort": "Besitzer: kurzer Laut",
+    "ownerSaysA": "Besitzer sagt „A“",
+    "strangerShort": "Fremde Person: „Hallo?“",
+    "text": "Zu simulierender Text",
+    "asPerson": "Als Person {{n}}",
+    "asOwnerWords": "Als Besitzer (einfache Wörter)",
+    "latency": "Latenz (ms)",
+    "step": "Schritt",
+    "events": "Pipeline-Ereignisse"
   }
 }

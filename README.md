@@ -31,6 +31,19 @@ Open http://localhost:5173. The microphone needs HTTPS or `localhost`.
 | `make types` | Regenerate `frontend/src/types/ws.ts` from the backend schemas |
 | `make deploy` | Pilot deployment with Docker Compose + Caddy |
 
+## Mock mode and the developer panel
+
+With no `OPENROUTER_API_KEY` (or `SPEAKMARK_MOCK=1`) the backend uses scripted providers: no audio or AI calls, a demo profile ("Maria"), and two scripted conversations. Open the developer panel with `?dev=1` or five taps on the logo, then:
+
+- **▶ Northbank phone menu** — Automated mode: a 7-item menu with paging, card digits (personal detail, shown only when the voice pill is green) and goal progress.
+- **▶ GP appointment** — People mode: tap **Introduce me**, Dr. Patel and a nurse talk (one turn not addressed to you), **I want to say something**, then type `me good` and tap **Expand**.
+- Simulate the owner or a stranger (e.g. two short "Hello?" sounds turn the pill grey), or a turn by Person 1 / Person 2.
+
+## Keyboard
+
+A / K / M / U choose · Space = microphone · J = I want to say something · I = Introduce me · Esc = close
+
 ## Status
 
 - [x] Phase 0 — scaffold, health endpoint, i18n with en-GB, en-US, en-IN, de-DE
+- [x] Phase 1 — UI shell in mock mode: all screens, themes, text sizes, phone/tablet/desktop layouts, both scripted conversations (Playwright, 4 viewports × en-GB/de-DE × tap/keyboard)

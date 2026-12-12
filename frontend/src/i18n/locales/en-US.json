@@ -1,1 +1,32 @@
-{}
+{
+  "safety": {
+    "emergency": "SpeakMark is not designed for emergency calls (911). In an emergency, use another way to get help."
+  },
+  "status": {
+    "reason": {
+      "short_fail": "Short sounds didn't match your voice."
+    }
+  },
+  "profile": {
+    "factLabel": "Label (e.g. ZIP code)"
+  },
+  "settings": {
+    "mic": {
+      "bluetooth": "Bluetooth earbuds switch the microphone to the earbuds. They hear you, but not the people in the room."
+    },
+    "theme": {
+      "contrast": "High contrast"
+    }
+  },
+  "errors": {
+    "code": {
+      "voice_disabled": "Voice not recognized — tap a reply instead."
+    }
+  },
+  "signin": {
+    "failed": "Email, passcode or invite code not recognized."
+  },
+  "goal": {
+    "placeholder": "e.g. Report a lost card"
+  }
+}

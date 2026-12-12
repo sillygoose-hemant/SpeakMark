@@ -15,3 +15,19 @@ Choices made while building, where the brief left room. Newest at the bottom.
 **D-006 — Recording-consent law (for legal review).** Recording-consent rules differ by region (e.g., two-party consent in some US states, §201 StGB in Germany). SpeakMark does not record or store conversation audio or transcripts; the pilot relies on the bystander notice in the introduction. This must be reviewed by a lawyer before any public launch.
 
 **D-007 — No Docker on the build machine.** Compose files and `make deploy` are written and linted but were not executed during the build; the app is tested directly with uv/pnpm.
+
+**D-008 — More protocol extensions.** Server messages `ready`, `mode`, `speakers`, `tts_start`, `busy` and `goal`, plus fields on `options` (`needs_reply`, `source_text`, `has_previous`, `unclear`) and `speaker_status` (`threshold`, `last_verified`, `has_profile`, `reason`). Client messages `settings` and `set_locale`. All are marked "ext" in `backend/app/schemas/ws.py`.
+
+**D-009 — Goal progress.** The strict LLM schema (§13.2) has no progress field, so it is left unchanged. Steps come from the saved goal template; free-text goals ask the provider for steps (Phase 2). A step is marked done when its words appear in what was just said or chosen. Mock scripts set progress explicitly.
+
+**D-010 — WebKit e2e is read-only.** On the build machine, headless WebKit never fires `requestAnimationFrame`, so Playwright's click actionability checks time out. The WebKit project therefore runs `@layout` tests that only read the page (grid positions, target sizes, nothing off-screen). Chromium runs all interaction tests at all four viewports.
+
+**D-011 — First sign-in.** An admin creates an invite for an email. The first sign-in takes email + invite code + a new passcode (≥ 6 characters) and creates the account; later sign-ins use email + passcode. Without auth (mock mode or `SPEAKMARK_REQUIRE_AUTH=0`) a single local user is used.
+
+**D-012 — Locale files.** `en-US.json` and `en-IN.json` hold only strings that differ from `en-GB` (spelling, emergency numbers, postcode wording) and are merged over it. A Vitest check makes sure every locale resolves every key and that every static `t("…")` key used in code exists.
+
+**D-013 — Menu paging keeps 4 cards.** A last menu page with fewer than 3 remaining items is padded with "Please repeat the menu." / "Speak to an adviser."; U becomes "Back to the first choices".
+
+**D-014 — "Add a goal" placement.** To keep the mic on screen on short phones (390×664 in Safari), the goal bar only shows once a goal is set; "Add a goal or topic" sits in the empty transcript.
+
+**D-015 — German register.** The German UI uses "Sie". Generated replies follow the owner's style setting (formal → "Sie"; casual may use "du" if the other person does).

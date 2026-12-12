@@ -1,0 +1,47 @@
+title: Hausarzttermin (Dr. Patel und eine Pflegekraft)
+mode: people
+goal: Knieschmerzen abklären
+goal_steps: [Mich vorstellen, Problem schildern, Plan vereinbaren, Fertig]
+steps:
+  - wait: introduce
+    progress: 1
+  - speaker: p1
+    text: "Hallo Frau Lopez, ich bin Dr. Patel. Danke für die Erklärung. Was führt Sie heute zu mir?"
+    utterance_type: question
+    intent: Grund des Besuchs
+    detected_name: Dr. Patel
+    options: [["Mein rechtes Knie tut weh."], ["Ich brauche ein Folgerezept."], ["Ich bin in letzter Zeit sehr müde."], ["Geben Sie mir bitte einen Moment?"]]
+  - speaker: p2
+    text: "Hallo, ich bin Jo, die Praxisschwester. Frau Doktor, soll ich das Blutdruckgerät holen?"
+    utterance_type: question
+    addressed: "no"
+    intent: Schwester fragt Ärztin
+    detected_name: Jo
+  - speaker: p1
+    text: "Ja bitte, Jo. Danke."
+    utterance_type: statement
+    addressed: "no"
+    intent: Ärztin antwortet Schwester
+  - wait: join_in
+    kind: contribution
+    options: [["Am schlimmsten ist es auf der Treppe."], ["Es hat vor etwa zwei Wochen angefangen."], ["Schmerzmittel helfen kaum."], ["Darf ich zuerst etwas fragen?"]]
+    progress: 2
+  - speaker: p1
+    text: "Danke, das hilft mir. Und wie geht es Ihnen sonst, Frau Lopez?"
+    utterance_type: question
+    intent: Befinden
+    options: [["Mir geht es ganz gut, danke."], ["Ehrlich gesagt, ziemlich müde."], ["Ich mache mir Sorgen um mein Knie."], ["Können Sie das noch einmal sagen?"]]
+    on_expand:
+      "ich gut": [["Mir geht es gut, danke."], ["Gut, danke. Und Ihnen?"], ["Heute geht es mir gut, danke der Nachfrage."], ["Gut, danke. Schön, Sie zu sehen."]]
+  - speaker: p1
+    text: "Gut. Ich möchte Sie zum Röntgen schicken. Passt Ihnen Dienstagvormittag?"
+    utterance_type: question
+    intent: Röntgen planen
+    options: [["Dienstagvormittag passt gut."], ["Geht es auch am Nachmittag?"], ["Wo wird geröntgt?"], ["Kann ich später Bescheid geben?"]]
+    progress: 3
+  - speaker: p2
+    text: "Ich mache den Termin vorne am Empfang für Sie, Frau Lopez. Sonst noch etwas heute?"
+    utterance_type: question
+    intent: sonst noch etwas
+    options: [["Nein, das ist alles. Danke Ihnen beiden."], ["Ja, noch eine Frage."], ["Können Sie mir das aufschreiben?"], ["Einen Moment bitte."]]
+    progress: 4

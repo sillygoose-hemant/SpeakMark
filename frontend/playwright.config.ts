@@ -31,7 +31,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `cd ../backend && SPEAKMARK_MOCK=1 SPEAKMARK_MOCK_DELAY_MS=60 SPEAKMARK_DB_URL=sqlite:///./data/e2e.db SPEAKMARK_COOKIE_SECURE=0 uv run uvicorn app.main:app --port ${backendPort}`,
+      command: `cd ../backend && SPEAKMARK_MOCK=1 SPEAKMARK_MOCK_DELAY_MS=60 SPEAKMARK_DB_URL=sqlite:///./data/e2e.db SPEAKMARK_COOKIE_SECURE=0 uv run uvicorn app.main:app --port ${backendPort} --log-level warning`,
       url: `http://127.0.0.1:${backendPort}/api/health`,
       reuseExistingServer: !process.env.CI,
     },
