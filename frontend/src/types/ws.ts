@@ -288,6 +288,8 @@ export interface TtsStart {
 export interface TtsDone {
   type: "tts_done";
   text: string;
+  local: boolean;
+  speakable: string | null;
 }
 
 export interface Pipeline {

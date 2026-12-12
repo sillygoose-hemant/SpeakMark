@@ -46,6 +46,14 @@ class Speaker:
 
 
 @dataclass
+class Route:
+    speaker_id: str
+    is_owner: bool
+    score: float
+    ms: float
+
+
+@dataclass
 class OptionSet:
     set_id: str
     kind: str
@@ -139,6 +147,11 @@ class Conversation:
         self.last_activity = clock()
         self._tasks: set[asyncio.Task] = set()
         self.on_owner_action: Callable[[str, dict], Awaitable[None]] | None = None
+        self.usage_check: Callable[[], tuple[bool, float]] | None = None
+        self.router: Callable[..., Awaitable[Route]] | None = None
+        self.owner_handler: Callable[..., Awaitable[None]] | None = None
+        self._audio_queue: asyncio.Queue = asyncio.Queue(maxsize=8)
+        self._audio_worker: asyncio.Task | None = None
         self.ended = False
 
     # ---------------------------------------------------------------- utilities
@@ -431,6 +444,8 @@ class Conversation:
         """Call the turn LLM. Returns None (and tells the client) on failure."""
         from app.llm.service import run_turn  # local import: avoids a cycle
 
+        if not await self.usage_ok():
+            return None
         await self.send(ws.Busy(on=True, reason=ctx.event))
         try:
             res = await run_turn(self.providers, ctx)
@@ -599,30 +614,123 @@ class Conversation:
         await self.speak(speakable, display=text)
 
     async def speak(self, speakable: str, display: str | None = None) -> None:
-        """TTS to the client. Listening is paused while speaking and for 300 ms after."""
+        """TTS to the client. Listening is paused while speaking and for 300 ms after.
+
+        If the server cannot produce audio (usage limit, all TTS models failed) the client
+        is told to speak with the device voice instead (`tts_done.local`).
+        """
+        text = display or speakable
         async with self._speak_lock:
             self.speaking = True
             t0 = time.perf_counter()
-            fmt = self.providers.tts_format
-            await self.send(ws.TtsStart(text=display or speakable, format=fmt))  # type: ignore[arg-type]
+            allowed = await self.usage_ok()
+            fmt = self.providers.tts_format if allowed else "none"
+            await self.send(ws.TtsStart(text=text, format=fmt))  # type: ignore[arg-type]
             first = None
+            local = not allowed
             try:
-                async for chunk in self.providers.tts(speakable, self.locale, self.settings.voice):
-                    if first is None:
-                        first = (time.perf_counter() - t0) * 1e3
-                    if not self.ended:
-                        await self._send_bytes(chunk)
+                if allowed:
+                    async for chunk in self.providers.tts(
+                        speakable, self.locale, self.voice_for_speech()
+                    ):
+                        if first is None:
+                            first = (time.perf_counter() - t0) * 1e3
+                        if not self.ended:
+                            await self._send_bytes(chunk)
             except ProviderError as e:
+                local = first is None
                 await self.send(ws.Error(code=e.code, message=str(e), retryable=e.retryable))
             finally:
                 self.speaking = False
                 self._speaking_until = self.clock() + LISTEN_RESUME_S
-                await self.send(ws.TtsDone(text=display or speakable))
-                await self.pipeline(
-                    "tts",
-                    (time.perf_counter() - t0) * 1e3,
-                    detail=f"first byte {first or 0:.0f} ms",
+                await self.send(
+                    ws.TtsDone(text=text, local=local, speakable=speakable if local else None)
                 )
+                total = (time.perf_counter() - t0) * 1e3
+                await self.pipeline("tts", total, detail=f"first byte {first or 0:.0f} ms")
+
+    def voice_for_speech(self) -> str | None:
+        """The owner's chosen voice only while verified; default voice otherwise (§10)."""
+        return self.settings.voice if self.status.verified else None
+
+    async def usage_ok(self) -> bool:
+        if self.usage_check is None:
+            return True
+        allowed, remaining = self.usage_check()
+        if not allowed:
+            await self.send(ws.UsageLimit(remaining=remaining))
+        return allowed
+
+    # ------------------------------------------------------------ audio
+
+    async def handle_utterance(self, header: ws.Utterance, data: bytes) -> None:
+        """Queue an utterance; they are processed one at a time, in order."""
+        if self._audio_worker is None or self._audio_worker.done():
+            self._audio_worker = self.spawn(self._audio_loop())
+        await self._audio_queue.put((header, data, self.clock()))
+
+    async def _audio_loop(self) -> None:
+        while not self.ended:
+            header, data, received = await self._audio_queue.get()
+            try:
+                await self.process_utterance(header, data, received)
+            except Exception:
+                log.exception("utterance failed")
+
+    async def process_utterance(self, header: ws.Utterance, data: bytes, received: float) -> None:
+        from app.session.audio import decode, float_to_wav, resample
+
+        t0 = time.perf_counter()
+        audio, sr = decode(data, header.format)
+        audio = resample(audio, sr)
+        duration = len(audio) / 16000
+        if self.speaking or received < self._speaking_until:
+            await self.pipeline("drop", detail="app was speaking")
+            return
+        if duration < 0.2:
+            return
+        route = await self.route(audio, duration)
+        await self.pipeline("speaker", route.ms, detail=f"{route.speaker_id} {route.score:.2f}")
+        if route.is_owner:
+            await self.owner_utterance(audio, duration, route)
+            return
+        if not self.listen_others:
+            return
+        if not await self.usage_ok():
+            return
+        await self.send(ws.Busy(on=True, reason="stt"))
+        try:
+            stt = await self.providers.transcribe(float_to_wav(audio), self.locale, self.keyterms())
+        except ProviderError as e:
+            await self.send(ws.Error(code=e.code, message=str(e), retryable=True))
+            return
+        finally:
+            await self.send(ws.Busy(on=False))
+        await self.pipeline("stt", stt.ms, model=stt.model, detail=f"{duration:.1f}s audio")
+        if not stt.text:
+            return
+        await self.other_turn(route.speaker_id, stt.text, unclear=stt.confidence < 0.5)
+        await self.pipeline("turn_total", (time.perf_counter() - t0) * 1e3)
+
+    def keyterms(self) -> list[str]:
+        """Context for STT: menu items just heard, option texts, people's names."""
+        terms = [s.label for s in self.speakers.values() if s.named and not s.is_owner]
+        if self.current is not None:
+            terms += self.current.menu_items or [o.text for o in self.current.options]
+        return terms[:20]
+
+    async def route(self, audio, duration: float) -> Route:
+        """Who spoke? Phase 2: everyone is Person 1. Phase 3 plugs in voice ID."""
+        if self.router is not None:
+            return await self.router(self, audio, duration)
+        if "p1" not in self.speakers:
+            self.new_person()
+        return Route(speaker_id="p1", is_owner=False, score=0.0, ms=0.0)
+
+    async def owner_utterance(self, audio, duration: float, route: Route) -> None:
+        """Phase 4 replaces this with trigger-sound vs simple-words routing."""
+        if self.owner_handler is not None:
+            await self.owner_handler(self, audio, duration, route)
 
     # ------------------------------------------------------------ speakers
 

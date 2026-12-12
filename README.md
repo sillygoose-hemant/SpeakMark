@@ -31,6 +31,15 @@ Open http://localhost:5173. The microphone needs HTTPS or `localhost`.
 | `make types` | Regenerate `frontend/src/types/ws.ts` from the backend schemas |
 | `make deploy` | Pilot deployment with Docker Compose + Caddy |
 
+## Live mode (OpenRouter)
+
+1. Put your key in `.env`: `OPENROUTER_API_KEY=sk-or-...` and a Fernet key in `SPEAKMARK_DATA_KEY`.
+2. For local development without accounts add `SPEAKMARK_REQUIRE_AUTH=0`.
+3. `make dev`, open http://localhost:5173 and tap the microphone.
+4. Check models and latency against the real API: `cd backend && uv run python scripts/live_check.py --runs 5` (target: options in < 2 s p50).
+
+Model slugs live only in `backend/config/models.yaml`. At startup (and every 6 h, or `POST /api/models/refresh`) the backend checks them against OpenRouter's model lists, logs any that are missing and falls back to the next one. Every request asks OpenRouter for providers that do not keep data (`provider.data_collection = "deny"`). Each call's model, latency and cost (never content) is stored per user.
+
 ## Mock mode and the developer panel
 
 With no `OPENROUTER_API_KEY` (or `SPEAKMARK_MOCK=1`) the backend uses scripted providers: no audio or AI calls, a demo profile ("Maria"), and two scripted conversations. Open the developer panel with `?dev=1` or five taps on the logo, then:
@@ -46,4 +55,5 @@ A / K / M / U choose · Space = microphone · J = I want to say something · I =
 ## Status
 
 - [x] Phase 0 — scaffold, health endpoint, i18n with en-GB, en-US, en-IN, de-DE
+- [x] Phase 2 — real audio (getUserMedia + Silero VAD AudioWorklet, 16 kHz PCM over the WebSocket) and OpenRouter (discovery, STT → one LLM call → options → streamed mp3 TTS, fallbacks and timeouts, `data_collection: deny`, latency and cost logging, device-voice fallback); tested with audio fixtures and a fake OpenRouter in Chromium
 - [x] Phase 1 — UI shell in mock mode: all screens, themes, text sizes, phone/tablet/desktop layouts, both scripted conversations (Playwright, 4 viewports × en-GB/de-DE × tap/keyboard)

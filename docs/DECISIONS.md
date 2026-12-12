@@ -31,3 +31,11 @@ Choices made while building, where the brief left room. Newest at the bottom.
 **D-014 — "Add a goal" placement.** To keep the mic on screen on short phones (390×664 in Safari), the goal bar only shows once a goal is set; "Add a goal or topic" sits in the empty transcript.
 
 **D-015 — German register.** The German UI uses "Sie". Generated replies follow the owner's style setting (formal → "Sie"; casual may use "du" if the other person does).
+
+**D-016 — Audio fixtures are synthetic.** Phase 2–4 fixtures are generated with macOS `say` (`backend/scripts/make_fixtures.sh`); the browser test feeds one to Chromium's fake microphone and the backend talks to `tests/fake_openrouter.py`. The real-provider latency target (< 2 s p50) is checked with `scripts/live_check.py`, which needs a key and was not run during the build (no key available).
+
+**D-017 — VAD output is the "AudioWorklet 16 kHz PCM" path.** `@ricky0123/vad-web` already runs an AudioWorklet and resamples to 16 kHz; its speech segments are sent as PCM16. Assets (model, worklet, ONNX wasm) are copied to `public/vad/` at build time and served same-origin.
+
+**D-018 — When the server can't speak.** If the daily cap is reached or every TTS model fails before any audio, `tts_done.local = true` tells the browser to use `speechSynthesis`, so the owner is never left silent.
+
+**D-019 — Usage limits.** RPM is an in-memory sliding window per user (fine for one backend process); the daily cap sums `UsageRecord.cost` for today (UTC). TTS cost is not returned by the speech endpoint, so it is logged as 0 and the cap is slightly optimistic.

@@ -3,6 +3,7 @@ import { useSession } from "../store/session";
 import { useSettings } from "../store/settings";
 import { useUi } from "../store/ui";
 import type { IntroVersion, Mode, OptionKey } from "../types/ws";
+import { capture } from "../audio/capture";
 import { client } from "../ws/client";
 
 const session = () => useSession.getState();
@@ -68,6 +69,19 @@ export function toggleMic(on?: boolean) {
   client.player.unlock();
   session().patch({ micOn: next });
   client.send({ type: "mic", on: next });
+  if (session().mock) return; // demo mode has no audio pipeline
+  if (next) {
+    capture.start().catch((err: unknown) => {
+      console.warn("microphone unavailable", err);
+      session().patch({
+        micOn: false,
+        error: { code: "mic_denied", message: String(err), at: Date.now() },
+      });
+      client.send({ type: "mic", on: false });
+    });
+  } else {
+    void capture.stop();
+  }
 }
 
 export function setListen(others: boolean, me: boolean) {

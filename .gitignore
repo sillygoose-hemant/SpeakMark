@@ -14,3 +14,4 @@ frontend/playwright-report/
 frontend/blob-report/
 *.tsbuildinfo
 .DS_Store
+frontend/public/vad/

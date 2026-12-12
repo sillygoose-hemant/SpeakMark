@@ -343,7 +343,8 @@
       "llm_unavailable": "Suggestions are slow right now. Use a quick phrase or type instead.",
       "stt_failed": "I couldn't hear that clearly.",
       "tts_failed": "Couldn't play the voice. The words are shown on screen.",
-      "usage_limit": "You've reached today's limit. Quick phrases and typing still work."
+      "usage_limit": "You've reached today's limit. Quick phrases and typing still work.",
+      "mic_denied": "Microphone blocked or not found. Allow it in your browser settings, or tap replies instead."
     }
   },
   "dev": {

@@ -7,12 +7,14 @@ from typing import Any
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, Field
 
-from app import userstore
+from app import usage, userstore
 from app.auth import CurrentUser, Db
 from app.config import LOCALES, get_settings
 from app.content import default_starters, phrases
 from app.intros import template_intros, with_defaults
 from app.profile import GoalTemplate, Introductions, Profile
+from app.providers import hub
+from app.providers.base import ProviderError
 
 router = APIRouter(prefix="/api", tags=["user"])
 
@@ -71,10 +73,20 @@ class DraftIn(BaseModel):
 
 @router.post("/introductions/draft")
 async def draft_introductions(body: DraftIn, user: CurrentUser, db: Db) -> IntrosOut:
+    settings = get_settings()
     profile = body.profile or userstore.get_profile(
-        db, user.id, mock=get_settings().mock, locale=body.locale
+        db, user.id, mock=settings.mock, locale=body.locale
     )
-    return IntrosOut(locale=body.locale, **template_intros(profile, body.locale).model_dump())
+    drafts = template_intros(profile, body.locale).model_dump()
+    if not settings.mock and usage.check(user.id)[0]:
+        try:
+            polished = await hub.for_user(user.id).draft_intros(  # type: ignore[union-attr]
+                {"name": profile.display_name, "cause": profile.cause}, drafts, body.locale
+            )
+            drafts = {k: (polished.get(k) or v) for k, v in drafts.items()}
+        except (ProviderError, ValueError):
+            pass  # templates are a fine fallback
+    return IntrosOut(locale=body.locale, **drafts)
 
 
 class GoalsIn(BaseModel):

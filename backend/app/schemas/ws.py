@@ -319,6 +319,8 @@ class TtsStart(Msg):  # ext: binary mp3 frames follow until tts_done
 class TtsDone(Msg):
     type: Literal["tts_done"] = "tts_done"
     text: str
+    local: bool = False  # ext: no server audio; speak with the device voice instead
+    speakable: str | None = None  # ext: what the device voice should say
 
 
 class Pipeline(Msg):

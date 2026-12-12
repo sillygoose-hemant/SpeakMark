@@ -1,4 +1,4 @@
-import { TtsPlayer } from "../audio/player";
+import { speakLocally, TtsPlayer } from "../audio/player";
 import { useSession } from "../store/session";
 import { useSettings } from "../store/settings";
 import type { ClientMessage, ClientSettings, ServerMessage, Utterance } from "../types/ws";
@@ -22,13 +22,13 @@ export class SessionClient {
   private closedByUs = false;
   private timer: number | undefined;
   readonly player = new TtsPlayer();
-  /** Called whenever TTS playback finishes (listening resumes 300 ms later). */
-  onSpeakingEnded: () => void = () => {};
+  /** Pauses / resumes microphone capture around the app's own speech. */
+  onSpeakingChange: (speaking: boolean) => void = () => {};
 
   constructor() {
     this.player.onEnded = () => {
       useSession.getState().patch({ speaking: false, speakingText: null });
-      this.onSpeakingEnded();
+      this.onSpeakingChange(false);
     };
   }
 
@@ -89,8 +89,19 @@ export class SessionClient {
 
   private handle(msg: ServerMessage) {
     useSession.getState().apply(msg);
-    if (msg.type === "tts_start") this.player.start(msg.format);
-    if (msg.type === "tts_done") this.player.end();
+    if (msg.type === "tts_start") {
+      this.player.start(msg.format);
+      this.onSpeakingChange(true);
+    }
+    if (msg.type === "tts_done") {
+      if (msg.local) {
+        // No server audio (limit reached or TTS failed): use the device's own voice.
+        const locale = useSettings.getState().locale;
+        void speakLocally(msg.speakable ?? msg.text, locale).then(() => this.player.stop());
+      } else {
+        this.player.end();
+      }
+    }
   }
 }
 

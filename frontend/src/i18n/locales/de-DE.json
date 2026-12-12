@@ -343,7 +343,8 @@
       "llm_unavailable": "Vorschläge dauern gerade lange. Nutzen Sie einen schnellen Satz oder tippen Sie.",
       "stt_failed": "Das konnte ich nicht deutlich hören.",
       "tts_failed": "Die Stimme konnte nicht abgespielt werden. Die Worte stehen auf dem Bildschirm.",
-      "usage_limit": "Sie haben das heutige Limit erreicht. Schnelle Sätze und Tippen funktionieren weiterhin."
+      "usage_limit": "Sie haben das heutige Limit erreicht. Schnelle Sätze und Tippen funktionieren weiterhin.",
+      "mic_denied": "Mikrofon blockiert oder nicht gefunden. Erlauben Sie es in den Browser-Einstellungen oder tippen Sie Antworten an."
     }
   },
   "dev": {

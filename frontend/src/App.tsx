@@ -17,6 +17,7 @@ import { StatusSheet } from "./components/StatusSheet";
 import { TextBox } from "./components/TextBox";
 import { Toolbar } from "./components/Toolbar";
 import { Transcript } from "./components/Transcript";
+import { capture } from "./audio/capture";
 import i18n from "./i18n";
 import { introduce, joinIn, selectOption, toggleMic } from "./lib/actions";
 import { api, type Me } from "./lib/api";
@@ -103,8 +104,12 @@ function Conversation() {
   useShortcuts();
 
   useEffect(() => {
+    client.onSpeakingChange = (speaking) => capture.setSpeaking(speaking);
     client.connect();
-    return () => client.close();
+    return () => {
+      client.close();
+      void capture.stop();
+    };
   }, []);
 
   useEffect(() => {

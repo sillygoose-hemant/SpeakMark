@@ -9,11 +9,12 @@ from fastapi import WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 from sqlmodel import Session
 
-from app import userstore
+from app import usage, userstore
 from app.auth import user_for_websocket
 from app.config import get_settings
 from app.db import engine
 from app.mock.driver import SCRIPT_NAMES, MockDriver, inject
+from app.providers import hub
 from app.providers.mock import MockProviders
 from app.schemas import ws
 from app.session.conversation import Conversation, UserContext
@@ -74,7 +75,7 @@ async def session(websocket: WebSocket) -> None:
     status = SpeakerStatusMachine(
         status_config(), has_profile=user.has_voice_profile, threshold=user.voice_threshold
     )
-    providers = MockProviders(settings.speakmark_mock_delay_ms)
+    providers = hub.for_user(account.id)
     conv = Conversation(
         send_json=send_json,
         send_bytes=send_bytes,
@@ -85,22 +86,36 @@ async def session(websocket: WebSocket) -> None:
         dev=dev,
         locale=hello.locale,
     )
-    driver = MockDriver(conv, providers, settings.speakmark_mock_delay_ms) if mock else None
+    if settings.require_auth:
+        conv.usage_check = lambda: usage.check(account.id)
+    driver = (
+        MockDriver(conv, providers, settings.speakmark_mock_delay_ms)
+        if isinstance(providers, MockProviders)
+        else None
+    )
     if mock:
         status.force("verified")
     await conv.start(hello, list(SCRIPT_NAMES) if mock else [])
 
+    pending: ws.Utterance | None = None
     try:
         while True:
             frame = await websocket.receive()
             if frame["type"] == "websocket.disconnect":
                 break
             if (text := frame.get("text")) is None:
-                continue  # binary audio frames: Phase 2
+                data = frame.get("bytes")
+                if pending is not None and data:
+                    await conv.handle_utterance(pending, data)
+                pending = None
+                continue
             try:
                 msg = ws.client_message_adapter.validate_json(text)
             except ValidationError as e:
                 await send_json(ws.Error(code="bad_message", message=str(e.errors()[:1])))
+                continue
+            if isinstance(msg, ws.Utterance):
+                pending = msg  # the binary frame follows
                 continue
             if isinstance(msg, ws.MockScript | ws.MockNext | ws.MockInject):
                 if not (mock or dev):
