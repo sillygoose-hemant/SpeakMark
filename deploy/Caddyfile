@@ -1,0 +1,25 @@
+# HTTPS is automatic for {$SPEAKMARK_DOMAIN} (Let's Encrypt). The microphone needs HTTPS.
+{$SPEAKMARK_DOMAIN} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+	handle /ws/* {
+		reverse_proxy backend:8000
+	}
+	handle {
+		root * /srv
+		@sw path /sw.js /manifest.webmanifest
+		header @sw Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin
+		Permissions-Policy "microphone=(self)"
+	}
+}

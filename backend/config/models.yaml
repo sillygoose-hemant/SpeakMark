@@ -1,0 +1,29 @@
+# Model slugs live only here (brief §12). Every slug is validated against OpenRouter
+# model discovery at startup; missing slugs are skipped with a warning.
+stt:
+  primary: openai/whisper-large-v3-turbo
+  fallback: [openai/gpt-transcribe, deepgram/nova-3]
+understand:
+  primary: openai/gpt-oss-120b
+  fallback: [google/gemini-3.5-flash-lite, anthropic/claude-haiku-4.5]
+  provider_sort: latency
+generate:
+  primary: openai/gpt-oss-120b
+  fallback: [google/gemini-3.5-flash-lite, anthropic/claude-haiku-4.5]
+  provider_sort: latency
+escalate:
+  primary: anthropic/claude-sonnet-4.6
+tts:
+  primary: google/gemini-3.8-flash-tts
+  fallback: [openai/gpt-4o-mini-tts-2025-12-15, mistralai/voxtral-mini-tts-2603]
+# Chosen at startup from /audio/speech/models by language; owner can change.
+voices:
+  en-GB: auto
+  en-US: auto
+  en-IN: auto
+  de-DE: auto
+# Per-locale STT override, filled in after measuring accuracy in the pilot, e.g.:
+# stt_overrides:
+#   de-DE: { primary: deepgram/nova-3, fallback: [openai/whisper-large-v3-turbo] }
+stt_overrides: {}
+timeouts: { stt: 6.0, llm: 5.0, tts: 6.0 }

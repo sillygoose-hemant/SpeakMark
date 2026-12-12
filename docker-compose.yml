@@ -1,0 +1,20 @@
+# Local development in containers: `docker compose up`. Uses mock mode unless a key is set.
+services:
+  backend:
+    build: { context: ./backend }
+    env_file: [.env]
+    environment:
+      SPEAKMARK_DB_URL: sqlite:////data/speakmark.db
+      SPEAKMARK_COOKIE_SECURE: "false"
+    volumes: ["backend-data:/data"]
+    ports: ["8000:8000"]
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "corepack enable && pnpm install && pnpm dev --host 0.0.0.0"
+    environment: { SPEAKMARK_BACKEND: "http://backend:8000" }
+    volumes: ["./frontend:/app"]
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  backend-data:

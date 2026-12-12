@@ -1,0 +1,28 @@
+# Pilot deployment: `make deploy` on one VM with ports 80/443 open and DNS pointing at it.
+services:
+  backend:
+    build: { context: ../backend }
+    env_file: [../.env]
+    environment:
+      SPEAKMARK_DB_URL: sqlite:////data/speakmark.db
+      SPEAKMARK_MOCK: ${SPEAKMARK_MOCK:-0}
+    volumes:
+      - backend-data:/data
+      - model-cache:/app/pretrained_models
+    restart: unless-stopped
+  caddy:
+    build: { context: ../frontend }
+    environment:
+      SPEAKMARK_DOMAIN: ${SPEAKMARK_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    ports: ["80:80", "443:443", "443:443/udp"]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  backend-data:
+  model-cache:
+  caddy-data:
+  caddy-config:
