@@ -348,7 +348,8 @@
       "stt_failed": "I couldn't hear that clearly.",
       "tts_failed": "Couldn't play the voice. The words are shown on screen.",
       "usage_limit": "You've reached today's limit. Quick phrases and typing still work.",
-      "mic_denied": "Microphone blocked or not found. Allow it in your browser settings, or tap replies instead."
+      "mic_denied": "Microphone blocked or not found. Allow it in your browser settings, or tap replies instead.",
+      "offline_expand": "Expand needs a connection. You can still speak what you type."
     }
   },
   "dev": {
@@ -409,5 +410,24 @@
     "threshold": "Your match threshold: {{value}}",
     "failed": "Something went wrong while saving. Nothing was kept.",
     "tryAgain": "Try again"
+  },
+  "offline": {
+    "someone": "Someone",
+    "starters": {
+      "people": [
+        "Hello, how are you?",
+        "Nice to meet you.",
+        "Can I ask you something?",
+        "Excuse me, I need some help."
+      ],
+      "automated_system": ["Speak to an adviser.", "Main menu.", "Repeat that, please.", "Help."]
+    },
+    "replyQuestion": ["Yes, please.", "No, thank you.", "I'm not sure.", "Could you repeat that?"],
+    "replyStatement": [
+      "Okay, thank you.",
+      "I see.",
+      "That's good to know.",
+      "Could you say that again?"
+    ]
   }
 }

@@ -35,6 +35,9 @@ test("conversation screen layout @layout", async ({ page }) => {
     expect(Math.min(b.width, b.height), id).toBeGreaterThanOrEqual(36);
   }
   expect((await box("mic")).height).toBeGreaterThanOrEqual(44);
+  // the voice pill is never clipped
+  const pill = page.getByTestId("speaker-pill");
+  expect(await pill.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   // no horizontal page scroll
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);

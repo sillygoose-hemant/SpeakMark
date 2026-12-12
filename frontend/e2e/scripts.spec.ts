@@ -99,6 +99,8 @@ async function expectA(page: Page, text: string) {
 async function northbank(page: Page, s: Strings, via: Via) {
   await expect(title(page)).toHaveText(s.menu1);
   await expect(page.getByRole("radio", { checked: true })).toHaveAccessibleName(/Automat/);
+  const pill = page.getByTestId("speaker-pill");
+  expect(await pill.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
   await choose(page, "U", via);
   await expect(title(page)).toHaveText(s.menu2);
   await choose(page, "U", via);

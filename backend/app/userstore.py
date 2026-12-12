@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
 from app.crypto import decrypt_json, encrypt_json
@@ -13,10 +14,16 @@ from app.profile import DEMO_PROFILE, DEMO_PROFILE_DE, GoalTemplate, Introductio
 
 
 def _row(db: Session, user_id: str) -> UserData:
+    """The user's row, created if needed (safe when two sessions race to create it)."""
     row = db.get(UserData, user_id)
     if row is None:
-        row = UserData(user_id=user_id)
-        db.add(row)
+        db.add(UserData(user_id=user_id))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+        row = db.get(UserData, user_id)
+        assert row is not None
     return row
 
 

@@ -348,7 +348,8 @@
       "stt_failed": "Das konnte ich nicht deutlich hören.",
       "tts_failed": "Die Stimme konnte nicht abgespielt werden. Die Worte stehen auf dem Bildschirm.",
       "usage_limit": "Sie haben das heutige Limit erreicht. Schnelle Sätze und Tippen funktionieren weiterhin.",
-      "mic_denied": "Mikrofon blockiert oder nicht gefunden. Erlauben Sie es in den Browser-Einstellungen oder tippen Sie Antworten an."
+      "mic_denied": "Mikrofon blockiert oder nicht gefunden. Erlauben Sie es in den Browser-Einstellungen oder tippen Sie Antworten an.",
+      "offline_expand": "Erweitern braucht eine Verbindung. Getippte Sätze können Sie trotzdem sprechen lassen."
     }
   },
   "dev": {
@@ -409,5 +410,34 @@
     "threshold": "Ihr Schwellenwert: {{value}}",
     "failed": "Beim Speichern ist etwas schiefgelaufen. Es wurde nichts gespeichert.",
     "tryAgain": "Noch einmal versuchen"
+  },
+  "offline": {
+    "someone": "Jemand",
+    "starters": {
+      "people": [
+        "Hallo, wie geht es Ihnen?",
+        "Schön, Sie kennenzulernen.",
+        "Darf ich Sie etwas fragen?",
+        "Entschuldigung, ich brauche Hilfe."
+      ],
+      "automated_system": [
+        "Mit einem Mitarbeiter sprechen.",
+        "Hauptmenü.",
+        "Bitte wiederholen.",
+        "Hilfe."
+      ]
+    },
+    "replyQuestion": [
+      "Ja, bitte.",
+      "Nein, danke.",
+      "Ich bin mir nicht sicher.",
+      "Können Sie das wiederholen?"
+    ],
+    "replyStatement": [
+      "Okay, danke.",
+      "Ich verstehe.",
+      "Gut zu wissen.",
+      "Können Sie das noch einmal sagen?"
+    ]
   }
 }

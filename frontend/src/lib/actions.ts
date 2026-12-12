@@ -4,6 +4,14 @@ import { useSettings } from "../store/settings";
 import { useUi } from "../store/ui";
 import type { IntroVersion, Mode, OptionKey } from "../types/ws";
 import { capture } from "../audio/capture";
+import {
+  isOffline,
+  selectOffline,
+  showOfflineStarters,
+  speakOffline,
+  startOfflineListening,
+  stopOfflineListening,
+} from "./offline";
 import { client } from "../ws/client";
 
 const session = () => useSession.getState();
@@ -11,6 +19,7 @@ const session = () => useSession.getState();
 export function selectOption(key: OptionKey, via: "tap" | "key" | "voice" = "tap") {
   const opts = session().options;
   if (!opts || opts.chosen) return;
+  if (isOffline() || opts.set_id.startsWith("local-")) return selectOffline(key);
   client.player.unlock();
   client.send({ type: "select", set_id: opts.set_id, key, via });
 }
@@ -30,6 +39,7 @@ export function previousOptions() {
 }
 
 export function refreshStarters() {
+  if (isOffline()) return showOfflineStarters();
   client.send({ type: "request_starters" });
 }
 
@@ -46,12 +56,19 @@ export function introduce(version?: IntroVersion) {
 
 export function sayText(text: string, via: "quick" | "typed" | "intro" | "starter" = "typed") {
   if (!text.trim()) return;
+  if (isOffline()) return void speakOffline(text.trim());
   client.player.unlock();
   client.send({ type: "say_text", text: text.trim(), via });
 }
 
 export function expandText(text: string) {
   if (!text.trim()) return;
+  if (isOffline()) {
+    session().patch({
+      error: { code: "offline_expand", message: "offline", at: Date.now() },
+    });
+    return;
+  }
   client.send({ type: "expand_text", text: text.trim() });
 }
 
@@ -68,6 +85,11 @@ export function toggleMic(on?: boolean) {
   const next = on ?? !session().micOn;
   client.player.unlock();
   session().patch({ micOn: next });
+  if (isOffline()) {
+    if (next && !startOfflineListening()) session().patch({ micOn: false });
+    if (!next) stopOfflineListening();
+    return;
+  }
   client.send({ type: "mic", on: next });
   if (session().mock) return; // demo mode has no audio pipeline
   if (next) {

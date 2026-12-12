@@ -433,7 +433,8 @@ class Conversation:
         allowed = self.profile_allowed
         hints: list[str] = []
         if allowed and self.user.preference_hints and self.settings.learn_preferences:
-            hints = self.user.preference_hints(event)
+            kind = {"other_turn": "reply", "join_in": "contribution", "expand": "expansion"}
+            hints = self.user.preference_hints(kind.get(event, "starter"))
         people = [s for s in self.speakers.values() if not s.is_owner]
         return TurnContext(
             event=event,
@@ -595,8 +596,19 @@ class Conversation:
         await self.send(ws.Selection(set_id=set_id, key=key, via=via, confidence=confidence))  # type: ignore[arg-type]
         if self.on_selected is not None:
             self.on_selected(self, set_id, key, via)
-        if self.user.record_choice and self.status.verified and self.settings.learn_preferences:
-            self.user.record_choice(s.intent or s.kind, opt.text)
+        if (
+            self.user.record_choice
+            and self.status.verified
+            and self.settings.learn_preferences
+            and s.kind != "menu"
+            and not opt.sensitive
+        ):
+            try:
+                self.user.record_choice(s.kind, opt.text)
+                if s.intent:
+                    self.user.record_choice(s.intent, opt.text)
+            except Exception:  # learning must never get in the way of speaking
+                log.exception("could not record preference")
         self.advance_goal(opt.text, s.intent, owner=True)
         await self.speak_owner(opt.text, opt.speakable, via=via)
         await self._notify("select", {"set_id": set_id, "key": key})

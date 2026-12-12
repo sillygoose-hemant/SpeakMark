@@ -48,6 +48,7 @@ describe("OptionGrid", () => {
 
   it("sends a select message on tap", async () => {
     const send = vi.spyOn(client, "send").mockReturnValue(true);
+    vi.spyOn(client, "open", "get").mockReturnValue(true);
     useSession.getState().apply({
       ...base,
       set_id: "s9",

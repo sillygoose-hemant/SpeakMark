@@ -22,6 +22,7 @@ import { capture } from "./audio/capture";
 import i18n from "./i18n";
 import { introduce, joinIn, selectOption, toggleMic } from "./lib/actions";
 import { api, type Me } from "./lib/api";
+import { showOfflineStarters } from "./lib/offline";
 import { useSession } from "./store/session";
 import { applyAppearance, useSettings } from "./store/settings";
 import { useUi } from "./store/ui";
@@ -106,6 +107,10 @@ function Conversation() {
 
   useEffect(() => {
     client.onSpeakingChange = (speaking) => capture.setSpeaking(speaking);
+    client.onDisconnected = () => {
+      const s = useSession.getState();
+      if (!s.options || s.options.chosen) showOfflineStarters();
+    };
     client.connect();
     return () => {
       client.close();
@@ -167,7 +172,11 @@ export default function App() {
     api
       .get<Me>("/api/auth/me")
       .then(setMe)
-      .catch(() => setMe({ signed_in: true, user_id: null, email: null, auth_required: false }));
+      .catch(() => {
+        // Offline at start-up: open the conversation screen with offline helpers.
+        setMe({ signed_in: true, user_id: null, email: null, auth_required: false });
+        showOfflineStarters();
+      });
   }, []);
 
   if (me === null) return null;

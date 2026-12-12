@@ -56,9 +56,36 @@ With no `OPENROUTER_API_KEY` (or `SPEAKMARK_MOCK=1`) the backend uses scripted p
 
 A / K / M / U choose · Space = microphone · J = I want to say something · I = Introduce me · Esc = close
 
+## Deploy (pilot)
+
+On one VM with Docker, ports 80/443 open and DNS for your domain pointing at it:
+
+```bash
+cp .env.example .env       # set OPENROUTER_API_KEY, SPEAKMARK_DATA_KEY, SPEAKMARK_DOMAIN, limits
+make deploy                # docker compose -f deploy/docker-compose.prod.yml up -d --build
+docker compose -f deploy/docker-compose.prod.yml exec backend python -m app.admin invite --email tom@example.com
+```
+
+Caddy gets HTTPS certificates automatically (the microphone needs HTTPS), serves the PWA and proxies `/api` and `/ws` to the backend. SQLite and the ECAPA model live in Docker volumes. Back up the `backend-data` volume **and** `SPEAKMARK_DATA_KEY` — without the key the encrypted data cannot be read.
+
+## Accounts, limits and reports
+
+- `python -m app.admin invite --email …` creates a single-use invite code. First sign-in: email + invite code + a new passcode; afterwards email + passcode. Sessions use an httpOnly cookie.
+- Per-user limits: `USER_RPM_LIMIT` and `USER_DAILY_COST_CAP_USD`. When reached, the app says so calmly; quick phrases, typing and the device voice keep working.
+- `python -m app.admin report --days 7` — calls and cost per user per day, latency p50/p95 per call type. `python -m app.admin users` lists users and open invites. No conversation content is stored or logged.
+
+## Privacy in short
+
+Nothing is recorded: conversations exist only in memory while they happen. Other people's speech is sent to AI providers through OpenRouter with `data_collection: deny`. Voiceprints and trigger templates are biometric data: stored only after explicit consent, Fernet-encrypted, never sent to AI services, deleted with one tap (Settings → Privacy → Delete my voice data, `DELETE /api/voice`). Voice ID is for routing and privacy gating, not authentication. See `docs/DECISIONS.md` (D-006) for the recording-consent note that needs legal review before any public launch.
+
+## Documents
+
+[`docs/BRIEF.md`](docs/BRIEF.md) · [`docs/PLAN.md`](docs/PLAN.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DECISIONS.md`](docs/DECISIONS.md) · [`docs/EVALUATION.md`](docs/EVALUATION.md) · [`docs/i18n-review.md`](docs/i18n-review.md)
+
 ## Status
 
 - [x] Phase 0 — scaffold, health endpoint, i18n with en-GB, en-US, en-IN, de-DE
+- [x] Phase 5 — menus with paging, preference learning, speakable numbers, Previous options, Show only, Partner view, PWA (manifest, icons, service worker) with offline fallback, accounts + invites + usage limits + admin report, Caddy deployment, delete voice data, consent texts, axe-core in the e2e suite (Lighthouse: accessibility 100, best practices 100, performance 99)
 - [x] Phase 4 — trigger sounds (MFCC + DTW + embedding matcher with a reject class, confirm flow, adaptive templates with consent), trigger-vs-words routing, simple-words expansion from speech or the Expand button, "I heard: …" + Try again; `scripts/eval_letters.py` and `scripts/eval_expansion.py` (see docs/EVALUATION.md)
 - [x] Phase 3 — owner voice: enrollment wizard (A/K/M/U × 5, 3 phrases, 5 words, explicit biometric consent), ECAPA voiceprint with per-owner threshold, green/grey state machine with server-side grey rules, re-verify, Person 1/2/3 clustering, rename suggestions, join-in
 - [x] Phase 2 — real audio (getUserMedia + Silero VAD AudioWorklet, 16 kHz PCM over the WebSocket) and OpenRouter (discovery, STT → one LLM call → options → streamed mp3 TTS, fallbacks and timeouts, `data_collection: deny`, latency and cost logging, device-voice fallback); tested with audio fixtures and a fake OpenRouter in Chromium

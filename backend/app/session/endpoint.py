@@ -14,6 +14,7 @@ from app.auth import user_for_websocket
 from app.config import get_settings
 from app.db import engine
 from app.mock.driver import SCRIPT_NAMES, MockDriver, inject
+from app.preferences import PreferenceStore
 from app.providers import hub
 from app.providers.mock import MockProviders
 from app.schemas import ws
@@ -65,6 +66,7 @@ def load_user(user_id: str, locale: str, mock: bool) -> UserContext:
         intros = userstore.get_intros(db, user_id, locale)
         goals = userstore.get_goals(db, user_id)
         vp = userstore.voice_profile(db, user_id)
+    prefs = PreferenceStore(user_id)
     return UserContext(
         user_id=user_id,
         profile=profile,
@@ -72,6 +74,8 @@ def load_user(user_id: str, locale: str, mock: bool) -> UserContext:
         goals=goals,
         has_voice_profile=vp is not None or mock,
         voice_threshold=vp.threshold if vp else (0.6 if mock else None),
+        preference_hints=prefs.hints,
+        record_choice=prefs.record,
     )
 
 
@@ -80,13 +84,27 @@ async def session(websocket: WebSocket) -> None:
     await websocket.accept()
     lock = asyncio.Lock()
 
+    closed = False
+
     async def send_json(msg: ws.Msg) -> None:
-        async with lock:
-            await websocket.send_text(msg.model_dump_json())
+        nonlocal closed
+        if closed:
+            return
+        try:
+            async with lock:
+                await websocket.send_text(msg.model_dump_json())
+        except (WebSocketDisconnect, RuntimeError, OSError):
+            closed = True  # the browser went away mid-send; the receive loop will end
 
     async def send_bytes(data: bytes) -> None:
-        async with lock:
-            await websocket.send_bytes(data)
+        nonlocal closed
+        if closed:
+            return
+        try:
+            async with lock:
+                await websocket.send_bytes(data)
+        except (WebSocketDisconnect, RuntimeError, OSError):
+            closed = True
 
     try:
         hello = ws.Hello.model_validate_json(await websocket.receive_text())
@@ -164,7 +182,7 @@ async def session(websocket: WebSocket) -> None:
                     conv.spawn(inject(conv, msg))
                 continue
             conv.spawn(conv.handle(msg))
-    except WebSocketDisconnect:
+    except (WebSocketDisconnect, RuntimeError):
         pass
     finally:
         await conv.close()

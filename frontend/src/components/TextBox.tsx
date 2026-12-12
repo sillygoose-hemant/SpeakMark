@@ -36,7 +36,12 @@ export function TextBox() {
         maxLength={300}
         data-testid="say-input"
       />
-      <button type="submit" className="btn btn-secondary" disabled={!text.trim()}>
+      <button
+        type="submit"
+        className="btn btn-secondary"
+        disabled={!text.trim()}
+        aria-label={t("textbox.speak")}
+      >
         <SpeakIcon /> <span>{t("textbox.speak")}</span>
       </button>
       <button
@@ -44,6 +49,7 @@ export function TextBox() {
         className="btn btn-primary"
         disabled={!text.trim()}
         onClick={expand}
+        aria-label={t("textbox.expand")}
         data-testid="expand"
       >
         <SparkIcon /> <span>{t("textbox.expand")}</span>

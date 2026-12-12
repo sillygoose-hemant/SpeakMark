@@ -168,6 +168,11 @@ body,
     display: inline;
   }
 }
+@media (max-width: 420px) {
+  .demo-badge {
+    display: none;
+  }
+}
 .demo-badge {
   font-size: 0.7rem;
   padding: 2px 6px;
@@ -187,9 +192,7 @@ body,
   background: var(--surface);
   color: var(--text);
   white-space: nowrap;
-  max-width: 40vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex-shrink: 0; /* the voice status must always be readable */
 }
 .pill-dot {
   flex: none;
@@ -232,7 +235,8 @@ body,
   background: var(--surface);
   color: var(--text);
 }
-.mode-switch button:not(.on) span {
+/* Phones and the desktop frame: icons only (the text stays as the accessible name). */
+.mode-switch button span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -240,7 +244,7 @@ body,
   clip: rect(0 0 0 0);
 }
 @media (min-width: 761px) and (max-width: 1199px) {
-  .mode-switch button:not(.on) span {
+  .mode-switch button span {
     position: static;
     width: auto;
     height: auto;
@@ -638,7 +642,8 @@ body,
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .option-note {
   position: absolute;

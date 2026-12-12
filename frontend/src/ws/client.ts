@@ -22,6 +22,8 @@ export class SessionClient {
   private closedByUs = false;
   private timer: number | undefined;
   readonly player = new TtsPlayer();
+  /** Called when the connection drops (the app switches to offline helpers). */
+  onDisconnected: () => void = () => {};
   /** Pauses / resumes microphone capture around the app's own speech. */
   onSpeakingChange: (speaking: boolean) => void = () => {};
 
@@ -57,6 +59,7 @@ export class SessionClient {
         connection: navigator.onLine ? "closed" : "offline",
         busy: false,
       });
+      this.onDisconnected();
       if (!this.closedByUs) {
         const delay = Math.min(10_000, 500 * 2 ** this.retry++);
         this.timer = window.setTimeout(() => this.connect(), delay);

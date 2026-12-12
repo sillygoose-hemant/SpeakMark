@@ -53,3 +53,11 @@ Choices made while building, where the brief left room. Newest at the bottom.
 **D-025 — Option-set kind is enforced by event.** join_in → contribution, expand → expansion, starters → starter, whatever the model returns, so headers and behaviour stay right.
 
 **D-026 — Expansion check needs a key.** `scripts/eval_expansion.py` runs 30 cases × 4 locales (en cases for en-GB/en-US/en-IN) and grades with the `escalate` model. It was not run during the build (no key); the grading logic is unit-tested offline. Set `SPEAKMARK_LIVE_EVAL=1` to run it under pytest.
+
+**D-027 — Lighthouse PWA category.** Lighthouse 12 removed the PWA category, so the "PWA ≥ 90" criterion is covered by `e2e/pwa.spec.ts` instead (installable manifest with 192/512/maskable icons, service worker, works offline after the first visit). Lighthouse 12.8 on the built app: performance 99, accessibility 100, best practices 100, SEO 91 → 100 after adding `robots.txt` (which disallows indexing for the private pilot).
+
+**D-028 — Offline fallback scope.** Offline there is no AI: cached starters, quick phrases, typed sentences and generic replies, spoken with `speechSynthesis`; others' speech is shown via the browser's `SpeechRecognition` where available (Chrome, Safari). Expand is unavailable offline and says so. The VAD model is not precached (the offline path doesn't use it).
+
+**D-029 — Preference learning.** Choices are counted per set kind and per intent (not for menus or sensitive options), only while green and with the setting on; a phrasing becomes a hint after 2 picks in that situation (3 overall). Up to 5 hints go to the LLM, only while green.
+
+**D-030 — Layout limits.** At Extra large text on short phones the controls can extend below the fold; the page scrolls. The speaker pill never shrinks: on phones the mode switch shows icons only (the words remain the accessible names).
