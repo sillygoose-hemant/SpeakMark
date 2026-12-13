@@ -654,7 +654,7 @@ class Conversation:
             fmt = self.providers.tts_format if allowed else "none"
             await self.send(ws.TtsStart(text=text, format=fmt))  # type: ignore[arg-type]
             first = None
-            local = not allowed
+            local = not allowed or getattr(self.providers, "device_voice", False)
             try:
                 if allowed:
                     async for chunk in self.providers.tts(

@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     speakmark_mock: bool = False
     speakmark_mock_delay_ms: int = 600
+    speakmark_mock_voice: bool = True  # demo mode speaks with the browser's own voice
     speakmark_dev: bool = False
     speakmark_data_key: str = ""
     speakmark_db_url: str = f"sqlite:///{BACKEND_DIR / 'data' / 'speakmark.db'}"

@@ -82,7 +82,11 @@ if [ ! -f .env ]; then
   cp .env.example .env
 fi
 
-env_value() { grep -E "^$1=" .env | tail -1 | cut -d= -f2- | sed -E 's/[[:space:]]*#.*$//; s/^[[:space:]]+|[[:space:]]+$//g'; }
+# Absolute path: the script changes directory before reading .env.
+env_value() {
+  { grep -E "^$1=" "$ROOT/.env" || true; } | tail -1 | cut -d= -f2- \
+    | sed -E 's/[[:space:]]*#.*$//; s/^[[:space:]]+|[[:space:]]+$//g'
+}
 
 # ---------------------------------------------------------------- backend
 say "Setting up the backend (Python 3.12)"

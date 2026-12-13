@@ -22,8 +22,10 @@ class MockProviders:
     name = "mock"
     tts_format = "none"
 
-    def __init__(self, delay_ms: int = 600) -> None:
+    def __init__(self, delay_ms: int = 600, device_voice: bool = True) -> None:
         self.delay = delay_ms / 1000
+        # No server audio in demo mode: ask the browser to speak with its own voice.
+        self.device_voice = device_voice
         self.scripted: deque[TurnResult] = deque()
         self.transcripts: deque[str] = deque()
         self.calls: list[TurnContext] = []
@@ -89,7 +91,8 @@ class MockProviders:
         )
 
     async def tts(self, text: str, locale: str, voice: str | None) -> AsyncIterator[bytes]:
-        await self._wait(min(2.0, 0.3 + len(text) / 80))
+        if not self.device_voice:  # simulate speaking time instead
+            await self._wait(min(2.0, 0.3 + len(text) / 80))
         return
         yield b""  # pragma: no cover — makes this an async generator
 

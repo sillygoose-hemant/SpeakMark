@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from cryptography.fernet import Fernet
+from cryptography.fernet import Fernet, InvalidToken
 
 from app.config import BACKEND_DIR, get_settings
 
@@ -43,6 +43,18 @@ def encrypt_json(value: Any) -> bytes:
 
 
 def decrypt_json(token: bytes | None, default: Any = None) -> Any:
+    """Decrypt stored JSON. Data written with a different SPEAKMARK_DATA_KEY is treated as
+    missing (with a warning) rather than crashing; it is not deleted."""
     if not token:
         return default
-    return json.loads(decrypt_bytes(token))
+    try:
+        return json.loads(decrypt_bytes(token))
+    except InvalidToken:
+        log.warning(KEY_MISMATCH)
+        return default
+
+
+KEY_MISMATCH = (
+    "Stored data was encrypted with a different SPEAKMARK_DATA_KEY and is being ignored. "
+    "Restore the old key to read it, or delete backend/data/speakmark.db to start fresh."
+)

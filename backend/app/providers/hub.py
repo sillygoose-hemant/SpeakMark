@@ -21,7 +21,7 @@ def shared_openrouter() -> OpenRouterProviders:
 def for_user(user_id: str) -> MockProviders | OpenRouterProviders:
     settings = get_settings()
     if settings.mock:
-        return MockProviders(settings.speakmark_mock_delay_ms)
+        return MockProviders(settings.speakmark_mock_delay_ms, settings.speakmark_mock_voice)
 
     def hook(kind: str, model: str, ms: float, cost: float, ok: bool) -> None:
         try:

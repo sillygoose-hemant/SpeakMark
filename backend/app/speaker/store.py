@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import logging
+
 import numpy as np
+from cryptography.fernet import InvalidToken
 from sqlmodel import Session
 
-from app.crypto import decrypt_bytes, encrypt_bytes
+from app.crypto import KEY_MISMATCH, decrypt_bytes, encrypt_bytes
 from app.db import VoiceProfile, now
 from app.speaker.enroll import VoiceModel, load_templates
 
@@ -36,10 +39,14 @@ def load(db: Session, user_id: str) -> VoiceModel | None:
     row = db.get(VoiceProfile, user_id)
     if row is None:
         return None
-    vp = np.frombuffer(decrypt_bytes(row.voiceprint_enc), dtype=np.float32).copy()
-    templates, embs, labels = (
-        load_templates(decrypt_bytes(row.templates_enc)) if row.templates_enc else ({}, {}, {})
-    )
+    try:
+        vp = np.frombuffer(decrypt_bytes(row.voiceprint_enc), dtype=np.float32).copy()
+        templates, embs, labels = (
+            load_templates(decrypt_bytes(row.templates_enc)) if row.templates_enc else ({}, {}, {})
+        )
+    except InvalidToken:
+        logging.getLogger("speakmark.voice").warning(KEY_MISMATCH)
+        return None
     return VoiceModel(
         voiceprint=vp,
         threshold=row.threshold,

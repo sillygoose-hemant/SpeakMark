@@ -72,3 +72,21 @@ def test_auth_required_without_mock(monkeypatch):
         json={"email": "tom@example.com", "passcode": "wrong-pass", "invite_code": code},
     )
     assert reuse.status_code == 401
+
+
+def test_data_from_another_key_is_ignored_not_fatal(mock_client, monkeypatch):
+    from cryptography.fernet import Fernet
+
+    from app import crypto
+
+    prof = mock_client.get("/api/profile").json()
+    prof["preferred_name"] = "Tom"
+    mock_client.put("/api/profile", json=prof)
+    monkeypatch.setenv("SPEAKMARK_DATA_KEY", Fernet.generate_key().decode())
+    get_settings.cache_clear()
+    crypto.fernet.cache_clear()
+    # falls back to defaults (the demo profile in mock mode) instead of a 500
+    assert mock_client.get("/api/profile").json()["preferred_name"] == "Maria"
+    with mock_client.websocket_connect("/ws/session") as ws:
+        ws.send_text('{"type": "hello", "locale": "en-GB"}')
+        assert '"ready"' in ws.receive_text()

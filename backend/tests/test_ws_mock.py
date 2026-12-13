@@ -10,6 +10,7 @@ from app.config import get_settings
 def client(monkeypatch):
     monkeypatch.setenv("SPEAKMARK_MOCK", "1")
     monkeypatch.setenv("SPEAKMARK_MOCK_DELAY_MS", "0")
+    monkeypatch.setenv("SPEAKMARK_MOCK_VOICE", "0")
     get_settings.cache_clear()
     from app.main import create_app
 
@@ -167,3 +168,18 @@ def test_german_script_runs(client):
         s.send("mock_script", name="northbank")
         menu = s.options("menu")
         assert menu["options"][3]["text"] == "Weitere Auswahl…"
+
+
+def test_demo_mode_asks_the_browser_to_speak(monkeypatch):
+    monkeypatch.setenv("SPEAKMARK_MOCK", "1")
+    monkeypatch.setenv("SPEAKMARK_MOCK_DELAY_MS", "0")
+    monkeypatch.setenv("SPEAKMARK_MOCK_VOICE", "1")
+    get_settings.cache_clear()
+    from app.main import create_app
+
+    with TestClient(create_app()).websocket_connect("/ws/session") as ws:
+        s = start(ws)
+        s.send("say_text", text="Card ending 4821, please.", via="typed")
+        done = s.until(lambda m: m["type"] == "tts_done")
+        assert done["local"] is True
+        assert done["speakable"] == "Card ending four, eight, two, one, please."

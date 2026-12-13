@@ -1,6 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 
+import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+
+// Fresh databases for every run (old ones may be encrypted with another key).
+for (const db of ["e2e.db", "e2e-live.db"]) {
+  rmSync(fileURLToPath(new URL(`../backend/data/${db}`, import.meta.url)), { force: true });
+}
 
 const backendPort = 8765;
 const webPort = 4180;
@@ -57,7 +63,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `cd ../backend && SPEAKMARK_MOCK=1 SPEAKMARK_MOCK_DELAY_MS=60 SPEAKMARK_DB_URL=sqlite:///./data/e2e.db SPEAKMARK_COOKIE_SECURE=0 uv run uvicorn app.main:app --port ${backendPort} --log-level warning`,
+      command: `cd ../backend && SPEAKMARK_MOCK=1 SPEAKMARK_MOCK_DELAY_MS=60 SPEAKMARK_MOCK_VOICE=0 SPEAKMARK_DB_URL=sqlite:///./data/e2e.db SPEAKMARK_COOKIE_SECURE=0 uv run uvicorn app.main:app --port ${backendPort} --log-level warning`,
       url: `http://127.0.0.1:${backendPort}/api/health`,
       reuseExistingServer: !process.env.CI,
     },
